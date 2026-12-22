@@ -1,0 +1,1841 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "archive": "v1.0-research / AquaGuard_AI_Public_Research.zip",
+    "scope": "Archived historical public environmental data; no risk or ZIP-level measurement inferred."
+  },
+  "registry": {
+    "scope": "Curated community-to-study-region association; not a ZIP boundary intersection, a ZIP-specific measurement, or a drinking-water prediction.",
+    "communities": {
+      "54216": {
+        "label": "Kewaunee, WI",
+        "region": "kewaunee",
+        "geography_source": "https://www.kewauneeco.org/community/page/cities/"
+      },
+      "54201": {
+        "label": "Algoma, WI",
+        "region": "kewaunee",
+        "geography_source": "https://www.kewauneeco.org/community/page/cities/"
+      },
+      "54205": {
+        "label": "Casco, WI",
+        "region": "kewaunee",
+        "geography_source": "https://www.kewauneeco.org/community/page/villages/"
+      },
+      "54217": {
+        "label": "Luxemburg, WI",
+        "region": "kewaunee",
+        "geography_source": "https://www.kewauneeco.org/community/page/villages/"
+      },
+      "45176": {
+        "label": "Williamsburg, OH",
+        "region": "eastfork",
+        "geography_source": "https://www.clermontcountyohio.gov/planning/township-zoning/",
+        "watershed_source": "https://waterdata.usgs.gov/monitoring-location/USGS-03246500"
+      },
+      "45103": {
+        "label": "Batavia, OH",
+        "region": "eastfork",
+        "geography_source": "https://clermontcountyohio.gov/planning/township-zoning",
+        "watershed_source": "https://www.clermontswcd.org/watershed-program/batavia-dam-removal/"
+      }
+    },
+    "regions": {
+      "kewaunee": {
+        "study": "Beattie et al. 2018",
+        "type": "relative ARG/16S abundance",
+        "source": "https://doi.org/10.23719/1528692",
+        "sampling": "2016–2017",
+        "boundary": "Kewaunee County-labeled surface-water sites"
+      },
+      "eastfork": {
+        "study": "EPA East Fork Watershed Study",
+        "type": "culture-measured resistant bacteria",
+        "source": "https://doi.org/10.23719/d-1g1w",
+        "sampling": "2022–2023",
+        "boundary": "East Fork Little Miami River watershed, southwest Ohio",
+        "watershed_information": "https://epa.ohio.gov/divisions-and-offices/surface-water/reports-data/little-miami-river-watershed"
+      }
+    }
+  },
+  "evidence_cards": [
+    {
+      "region": "kewaunee",
+      "topic": "regional",
+      "title": "Regional AMR evidence and lab results",
+      "keywords": "regional local county data evidence measured marker values lab results abundance detection overview summary amr arg",
+      "body": "Kewaunee County surface water, 2016–2017: 93 sampled site-date records, 19 sites. Median marker copies per million 16S rRNA copies among quantified results: qnrA: 151.5 (92/93 quantified, 1 below detection); sul1: 250.0 (83/93 quantified, 10 below detection); intI1: 365.0 (79/93 quantified, 14 below detection); erm(B): 16.7 (78/93 quantified, 15 below detection); tet(W): 6.2 (78/93 quantified, 15 below detection). These are historical county results, not current ZIP or drinking-water measurements.",
+      "sources": [
+        {
+          "label": "EPA-listed Kewaunee research dataset",
+          "url": "https://doi.org/10.23719/1528692"
+        },
+        {
+          "label": "Published supplementary tables",
+          "url": "https://academic.oup.com/femsec/article/94/9/fiy131/5053804#supplementary-data"
+        }
+      ]
+    },
+    {
+      "region": "kewaunee",
+      "topic": "marker",
+      "title": "qnrA laboratory results",
+      "keywords": "qnra fluoroquinolone",
+      "body": "The median was 151.5 marker copies per million 16S rRNA copies among quantified values. The lab quantified 92/93 sampled records; 1 were below detection and 2 scheduled records were not measured. The middle 50% of quantified results was 62.3–550.2. This is not a safety limit or a current ZIP-specific result.",
+      "sources": [
+        {
+          "label": "EPA-listed Kewaunee research dataset",
+          "url": "https://doi.org/10.23719/1528692"
+        },
+        {
+          "label": "Published supplementary tables",
+          "url": "https://academic.oup.com/femsec/article/94/9/fiy131/5053804#supplementary-data"
+        }
+      ]
+    },
+    {
+      "region": "kewaunee",
+      "topic": "marker",
+      "title": "sul1 laboratory results",
+      "keywords": "sul1 sulfonamide",
+      "body": "The median was 250.0 marker copies per million 16S rRNA copies among quantified values. The lab quantified 83/93 sampled records; 10 were below detection and 2 scheduled records were not measured. The middle 50% of quantified results was 51.3–1550.0. This is not a safety limit or a current ZIP-specific result.",
+      "sources": [
+        {
+          "label": "EPA-listed Kewaunee research dataset",
+          "url": "https://doi.org/10.23719/1528692"
+        },
+        {
+          "label": "Published supplementary tables",
+          "url": "https://academic.oup.com/femsec/article/94/9/fiy131/5053804#supplementary-data"
+        }
+      ]
+    },
+    {
+      "region": "kewaunee",
+      "topic": "marker",
+      "title": "intI1 laboratory results",
+      "keywords": "inti1 integron mobility",
+      "body": "The median was 365.0 marker copies per million 16S rRNA copies among quantified values. The lab quantified 79/93 sampled records; 14 were below detection and 2 scheduled records were not measured. The middle 50% of quantified results was 139.0–1009.0. intI1 is a gene-mobility marker, not an ARG. This is not a safety limit or a current ZIP-specific result.",
+      "sources": [
+        {
+          "label": "EPA-listed Kewaunee research dataset",
+          "url": "https://doi.org/10.23719/1528692"
+        },
+        {
+          "label": "Published supplementary tables",
+          "url": "https://academic.oup.com/femsec/article/94/9/fiy131/5053804#supplementary-data"
+        }
+      ]
+    },
+    {
+      "region": "kewaunee",
+      "topic": "marker",
+      "title": "erm(B) laboratory results",
+      "keywords": "ermb erm b macrolide",
+      "body": "The median was 16.7 marker copies per million 16S rRNA copies among quantified values. The lab quantified 78/93 sampled records; 15 were below detection and 2 scheduled records were not measured. The middle 50% of quantified results was 7.3–49.1. This is not a safety limit or a current ZIP-specific result.",
+      "sources": [
+        {
+          "label": "EPA-listed Kewaunee research dataset",
+          "url": "https://doi.org/10.23719/1528692"
+        },
+        {
+          "label": "Published supplementary tables",
+          "url": "https://academic.oup.com/femsec/article/94/9/fiy131/5053804#supplementary-data"
+        }
+      ]
+    },
+    {
+      "region": "kewaunee",
+      "topic": "marker",
+      "title": "tet(W) laboratory results",
+      "keywords": "tetw tet w tetracycline",
+      "body": "The median was 6.2 marker copies per million 16S rRNA copies among quantified values. The lab quantified 78/93 sampled records; 15 were below detection and 2 scheduled records were not measured. The middle 50% of quantified results was 2.4–18.7. This is not a safety limit or a current ZIP-specific result.",
+      "sources": [
+        {
+          "label": "EPA-listed Kewaunee research dataset",
+          "url": "https://doi.org/10.23719/1528692"
+        },
+        {
+          "label": "Published supplementary tables",
+          "url": "https://academic.oup.com/femsec/article/94/9/fiy131/5053804#supplementary-data"
+        }
+      ]
+    },
+    {
+      "region": "kewaunee",
+      "topic": "lof",
+      "title": "Historical regional median LOF score",
+      "keywords": "lof local outlier factor median anomaly machine learning model score threshold environmental unusual",
+      "body": "Median LOF score: 1.205 (dimensionless); threshold 1.258; 6/13 historical watershed records flagged. The model used temperature, pH and dissolved oxygen from 2000 Wisconsin DNR observations. These are separate from the 2016–2017 county laboratory results; no paired or ZIP-specific prediction and no AMR detection.",
+      "sources": [
+        {
+          "label": "Wisconsin DNR historical field data",
+          "url": "https://apps.dnr.wi.gov/water/wsSWIMSDocument.ashx?documentSeqNo=14419514#page=13"
+        }
+      ]
+    },
+    {
+      "region": "eastfork",
+      "topic": "regional",
+      "title": "Regional AMR culture evidence",
+      "keywords": "regional local watershed data evidence measured marker values lab results culture detection overview summary amr arg",
+      "body": "East Fork Little Miami River watershed, Ohio, 2022–2023: 510 retained nonduplicate, non-effluent records at 35 location labels on 49 dates. ESBL E. coli: 185/502 numeric results nonzero; VRE: 47/181 nonzero. Both medians were 0 CFU/100 mL including reported zeros. Missing results are not zero. These are watershed-wide culture results, not ARG quantities or ZIP-specific measurements.",
+      "sources": [
+        {
+          "label": "EPA East Fork study workbook",
+          "url": "https://doi.org/10.23719/d-1g1w"
+        }
+      ]
+    },
+    {
+      "region": "eastfork",
+      "topic": "marker",
+      "title": "ESBL E. coli laboratory results",
+      "keywords": "esbl e coli bacteria",
+      "body": "Historical watershed culture: 185/502 numeric records nonzero; 317 recorded zero; 8 missing. Median 0 CFU/100 mL including zeros. Recorded zero does not prove absence. These are culture phenotypes, not ARG abundance or ZIP-specific drinking-water measurements.",
+      "sources": [
+        {
+          "label": "EPA East Fork study workbook",
+          "url": "https://doi.org/10.23719/d-1g1w"
+        }
+      ]
+    },
+    {
+      "region": "eastfork",
+      "topic": "marker",
+      "title": "Vancomycin-resistant Enterococcus laboratory results",
+      "keywords": "vre vancomycin resistant enterococcus bacteria",
+      "body": "Historical watershed culture: 47/181 numeric records nonzero; 134 recorded zero; 329 missing. Median 0 CFU/100 mL including zeros. Recorded zero does not prove absence. These are culture phenotypes, not ARG abundance or ZIP-specific drinking-water measurements.",
+      "sources": [
+        {
+          "label": "EPA East Fork study workbook",
+          "url": "https://doi.org/10.23719/d-1g1w"
+        }
+      ]
+    },
+    {
+      "region": "eastfork",
+      "topic": "lof",
+      "title": "Regional LOF score unavailable",
+      "keywords": "lof local outlier factor median anomaly machine learning model score threshold environmental unusual",
+      "body": "No verified regional LOF median is available for this Ohio community. We can’t use Wisconsin’s score in Ohio. The Ohio culture results come from the lab, not LOF.",
+      "sources": [
+        {
+          "label": "EPA East Fork study workbook",
+          "url": "https://doi.org/10.23719/d-1g1w"
+        }
+      ]
+    },
+    {
+      "region": "general",
+      "topic": "safety",
+      "title": "Can these results tell me whether my water is safe?",
+      "keywords": "safe unsafe safety drink drinking tap well contaminated contamination boil risk limit threshold recommended",
+      "body": "Historical regional AMR evidence and environmental LOF scores cannot establish current household water safety. EPA drinking-water standards do not list a maximum contaminant level for the displayed individual ARG markers. Follow current official advisories and contact your water utility or local health department; ask about appropriate testing for your supply.",
+      "sources": [
+        {
+          "label": "EPA drinking-water standards",
+          "url": "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"
+        },
+        {
+          "label": "CDC private well testing",
+          "url": "https://www.cdc.gov/drinking-water/safety/guidelines-for-testing-well-water.html"
+        }
+      ]
+    },
+    {
+      "region": "general",
+      "topic": "resident",
+      "title": "Rural residents: practical actions",
+      "keywords": "rural resident household family private well test testing water advice recommendations action",
+      "body": "Ask about annual private well testing through a state-certified laboratory and follow current official water advisories. If contamination is suspected, seek local health department guidance and use a known safe supply. The dashboard cannot diagnose current contamination.",
+      "sources": [
+        {
+          "label": "CDC private well testing",
+          "url": "https://www.cdc.gov/drinking-water/safety/guidelines-for-testing-well-water.html"
+        }
+      ]
+    },
+    {
+      "region": "general",
+      "topic": "farmer",
+      "title": "Farmers: practical actions",
+      "keywords": "farmer farm livestock agriculture manure runoff veterinarian antibiotics recommendation recommendations action",
+      "body": "Work with a veterinarian on responsible antibiotic use and disease prevention; review manure storage, nutrient management and runoff control with a conservation specialist. Regional study data do not identify any individual farm as a contamination source.",
+      "sources": [
+        {
+          "label": "CDC animal AMR prevention",
+          "url": "https://www.cdc.gov/antimicrobial-resistance/prevention/animals.html"
+        },
+        {
+          "label": "EPA agricultural runoff",
+          "url": "https://www.epa.gov/nps/nonpoint-source-agriculture"
+        }
+      ]
+    },
+    {
+      "region": "general",
+      "topic": "healthcare",
+      "title": "Healthcare professionals: practical actions",
+      "keywords": "healthcare health care professional clinician physician doctor nurse hospital clinical recommendations action",
+      "body": "Use appropriate clinical testing, antibiotic stewardship and infection-prevention practices. Environmental AMR data may support community awareness, but cannot diagnose a patient or guide treatment by itself.",
+      "sources": [
+        {
+          "label": "CDC antibiotic use",
+          "url": "https://www.cdc.gov/antibiotic-use/about/index.html"
+        },
+        {
+          "label": "EPA national AMR research",
+          "url": "https://www.epa.gov/sciencematters/geospatial-patterns-antimicrobial-resistance-genes-epa-national-rivers-and-streams"
+        }
+      ]
+    },
+    {
+      "region": "general",
+      "topic": "definition",
+      "title": "AMR and ARG abundance",
+      "keywords": "amr arg antimicrobial antibiotic resistance gene genes abundance definition meaning what is",
+      "body": "AMR means microorganisms can resist medicines used against them. An ARG is a gene associated with antibiotic resistance. Relative ARG abundance describes the amount of a marker compared with a reference, such as bacterial 16S rRNA gene copies. It does not tell us how many people are infected or whether today’s drinking water is contaminated.",
+      "sources": [
+        {
+          "label": "EPA national AMR research",
+          "url": "https://www.epa.gov/sciencematters/geospatial-patterns-antimicrobial-resistance-genes-epa-national-rivers-and-streams"
+        }
+      ]
+    },
+    {
+      "region": "general",
+      "topic": "model",
+      "title": "How AquaGuard uses machine learning",
+      "keywords": "lof local outlier factor anomaly machine learning ai prediction model score accuracy flag detection",
+      "body": "Local Outlier Factor compares a water-chemistry observation with similar training observations to identify unusual patterns. A larger positive anomaly score indicates a more unusual pattern relative to the model reference. It does not directly detect AMR or predict individual gene abundance. Our search assistant uses TF-IDF to match questions to saved research and source links. It does not generate new scientific findings.",
+      "sources": [
+        {
+          "label": "EPA national AMR research",
+          "url": "https://www.epa.gov/sciencematters/geospatial-patterns-antimicrobial-resistance-genes-epa-national-rivers-and-streams"
+        }
+      ]
+    },
+    {
+      "region": "general",
+      "topic": "median",
+      "title": "What a median and lab result mean",
+      "keywords": "median middle lab value count range quantified detection percentile zero missing measured lab result",
+      "body": "A median is the middle value after observations are ordered. Wisconsin marker medians summarize quantified values only; Ohio culture medians include reported numeric zeros. An environmental LOF median summarizes anomaly scores, not gene copies or bacterial culture counts. These measures use different units and are not comparable.",
+      "sources": [
+        {
+          "label": "Published supplementary tables",
+          "url": "https://academic.oup.com/femsec/article/94/9/fiy131/5053804#supplementary-data"
+        },
+        {
+          "label": "EPA East Fork study workbook",
+          "url": "https://doi.org/10.23719/d-1g1w"
+        }
+      ]
+    }
+  ],
+  "kewaunee_markers": {
+    "source": "Beattie et al. 2018, supplementary Tables S1 and S3",
+    "doi": "10.1093/femsec/fiy131",
+    "source_url": "https://academic.oup.com/femsec/article/94/9/fiy131/5053804#supplementary-data",
+    "source_sha256": "834c1dace36d549f53b97549d6114462a7b070ed6b2cf85f89ef9d184bb0ea5e",
+    "geography": "Sites explicitly labeled Kewaunee County in Table S1",
+    "matrix": "Surface water only",
+    "n_sites": 19,
+    "n_scheduled_site_dates": 95,
+    "n_sampled_site_dates": 93,
+    "sampling_dates": [
+      "July 13, 2016",
+      "September 14, 2016",
+      "October 25th, 2016",
+      "February 24, 2017",
+      "May 22, 2017"
+    ],
+    "units": "marker gene copies per 1,000,000 16S rRNA gene copies",
+    "interpretation": "Table S3 caption describes relative ratios; numeric positive scientific-notation entries treated as ratios, consistent with article discussion. Not log-transformed again.",
+    "calculation": "Multiply each published positive ratio by 1,000,000. Compute median and 25th/75th percentiles (linear interpolation) of quantified values only. N.D. excluded; dash excluded. No imputation. Do not interpret quantified-only summaries as all-sample distributions or prevalence.",
+    "epa_limit": "No EPA national primary drinking-water MCL is listed for any of these five markers; no safety benchmark inferred.",
+    "markers": [
+      {
+        "marker": "qnrA",
+        "n_quantified": 92,
+        "n_below_detection": 1,
+        "n_not_measured": 2,
+        "median": 151.5,
+        "q25": 62.3,
+        "q75": 550.25
+      },
+      {
+        "marker": "sul1",
+        "n_quantified": 83,
+        "n_below_detection": 10,
+        "n_not_measured": 2,
+        "median": 250.0,
+        "q25": 51.3,
+        "q75": 1550.0
+      },
+      {
+        "marker": "intI1",
+        "n_quantified": 79,
+        "n_below_detection": 14,
+        "n_not_measured": 2,
+        "median": 365.0,
+        "q25": 139.0,
+        "q75": 1009.0
+      },
+      {
+        "marker": "erm(B)",
+        "n_quantified": 78,
+        "n_below_detection": 15,
+        "n_not_measured": 2,
+        "median": 16.7,
+        "q25": 7.2625,
+        "q75": 49.075
+      },
+      {
+        "marker": "tet(W)",
+        "n_quantified": 78,
+        "n_below_detection": 15,
+        "n_not_measured": 2,
+        "median": 6.174999999999999,
+        "q25": 2.3525,
+        "q75": 18.725
+      }
+    ]
+  },
+  "east_fork_culture": {
+    "source": "EPA East Fork Watershed Study, NARMS_EFLMR_masterdata_Final.xlsx, E.coli Entero sheet",
+    "doi": "10.23719/d-1g1w",
+    "source_sha256": "b0bff275d91d34670469dc9a59927e682f655a7250de0ec16dde6656db9fc615",
+    "scope": "Study-wide nonduplicate, non-effluent surface-water culture records; not ZIP-level evidence or community prevalence.",
+    "original_rows": 573,
+    "duplicate_rows": 42,
+    "effluent_rows": 22,
+    "excluded_union": 63,
+    "retained_rows": 510,
+    "location_labels": 35,
+    "collection_dates": 49,
+    "period": [
+      "2022-07-18",
+      "2023-05-22"
+    ],
+    "outcomes": [
+      {
+        "label": "ESBL E. coli",
+        "column": "ESBL E. coli/100 mL",
+        "units": "CFU/100 mL",
+        "numeric": 502,
+        "nonzero": 185,
+        "recorded_zero": 317,
+        "missing": 8,
+        "median_including_zeros": 0.0
+      },
+      {
+        "label": "Vancomycin-resistant Enterococcus",
+        "column": "VRE/100 mL",
+        "units": "CFU/100 mL",
+        "numeric": 181,
+        "nonzero": 47,
+        "recorded_zero": 134,
+        "missing": 329,
+        "median_including_zeros": 0.0
+      }
+    ],
+    "interpretation": "Numeric reported CFU counts greater than zero are nonzero; reported zeros are not proof of absence; missing cells are not zeros. Culture phenotypes are not gene-copy measurements."
+  },
+  "field_pilot": {
+    "scope": "Kewaunee River watershed historical pilot; not ZIP-specific",
+    "year": 2000,
+    "rows_reviewed": 17,
+    "scored": 13,
+    "excluded": 4,
+    "flagged": 6,
+    "threshold": 1.2578779188977214,
+    "source": "Wisconsin DNR, Kewaunee River Baseline Monitoring Report, Tables 4, 10, 16",
+    "records": [
+      {
+        "waterbody": "Kewaunee River",
+        "date": "2000-05-23",
+        "temperature_C": 14.6,
+        "field_pH": 8.13,
+        "dissolved_oxygen_mg_L": 6.89,
+        "source_table": 4,
+        "source_url": "https://apps.dnr.wi.gov/water/wsSWIMSDocument.ashx?documentSeqNo=14419514#page=13",
+        "lof_score": 1.2034079913557303,
+        "flagged": false
+      },
+      {
+        "waterbody": "Kewaunee River",
+        "date": "2000-06-28",
+        "temperature_C": 16.8,
+        "field_pH": 7.9,
+        "dissolved_oxygen_mg_L": 4.38,
+        "source_table": 4,
+        "source_url": "https://apps.dnr.wi.gov/water/wsSWIMSDocument.ashx?documentSeqNo=14419514#page=13",
+        "lof_score": 1.2052038740338515,
+        "flagged": false
+      },
+      {
+        "waterbody": "Kewaunee River",
+        "date": "2000-07-11",
+        "temperature_C": 19.7,
+        "field_pH": 7.92,
+        "dissolved_oxygen_mg_L": 6.04,
+        "source_table": 4,
+        "source_url": "https://apps.dnr.wi.gov/water/wsSWIMSDocument.ashx?documentSeqNo=14419514#page=13",
+        "lof_score": 1.0789983314063216,
+        "flagged": false
+      },
+      {
+        "waterbody": "Kewaunee River",
+        "date": "2000-07-18",
+        "temperature_C": 18.2,
+        "field_pH": 8.0,
+        "dissolved_oxygen_mg_L": 4.36,
+        "source_table": 4,
+        "source_url": "https://apps.dnr.wi.gov/water/wsSWIMSDocument.ashx?documentSeqNo=14419514#page=13",
+        "lof_score": 1.4468095033380182,
+        "flagged": true
+      },
+      {
+        "waterbody": "Kewaunee River",
+        "date": "2000-08-01",
+        "temperature_C": 19.8,
+        "field_pH": 7.91,
+        "dissolved_oxygen_mg_L": 4.68,
+        "source_table": 4,
+        "source_url": "https://apps.dnr.wi.gov/water/wsSWIMSDocument.ashx?documentSeqNo=14419514#page=13",
+        "lof_score": 1.3872835111528905,
+        "flagged": true
+      },
+      {
+        "waterbody": "Scarboro Creek",
+        "date": "2000-05-23",
+        "temperature_C": 15.4,
+        "field_pH": 8.5,
+        "dissolved_oxygen_mg_L": 11.1,
+        "source_table": 10,
+        "source_url": "https://apps.dnr.wi.gov/water/wsSWIMSDocument.ashx?documentSeqNo=14419514#page=22",
+        "lof_score": 1.36629911057812,
+        "flagged": true
+      },
+      {
+        "waterbody": "Scarboro Creek",
+        "date": "2000-05-31",
+        "temperature_C": 15.7,
+        "field_pH": 8.56,
+        "dissolved_oxygen_mg_L": 11.4,
+        "source_table": 10,
+        "source_url": "https://apps.dnr.wi.gov/water/wsSWIMSDocument.ashx?documentSeqNo=14419514#page=22",
+        "lof_score": 1.4515942099442642,
+        "flagged": true
+      },
+      {
+        "waterbody": "Scarboro Creek",
+        "date": "2000-06-28",
+        "temperature_C": 16.1,
+        "field_pH": 7.99,
+        "dissolved_oxygen_mg_L": 9.27,
+        "source_table": 10,
+        "source_url": "https://apps.dnr.wi.gov/water/wsSWIMSDocument.ashx?documentSeqNo=14419514#page=22",
+        "lof_score": 1.032647770670271,
+        "flagged": false
+      },
+      {
+        "waterbody": "Scarboro Creek",
+        "date": "2000-08-01",
+        "temperature_C": 20.3,
+        "field_pH": 8.12,
+        "dissolved_oxygen_mg_L": 8.88,
+        "source_table": 10,
+        "source_url": "https://apps.dnr.wi.gov/water/wsSWIMSDocument.ashx?documentSeqNo=14419514#page=22",
+        "lof_score": 1.1075423897563057,
+        "flagged": false
+      },
+      {
+        "waterbody": "Casco Creek",
+        "date": "2000-05-23",
+        "temperature_C": 16.6,
+        "field_pH": 8.68,
+        "dissolved_oxygen_mg_L": 10.4,
+        "source_table": 16,
+        "source_url": "https://apps.dnr.wi.gov/water/wsSWIMSDocument.ashx?documentSeqNo=14419514#page=30",
+        "lof_score": 1.317086397494308,
+        "flagged": true
+      },
+      {
+        "waterbody": "Casco Creek",
+        "date": "2000-05-31",
+        "temperature_C": 15.6,
+        "field_pH": 8.77,
+        "dissolved_oxygen_mg_L": 10.1,
+        "source_table": 16,
+        "source_url": "https://apps.dnr.wi.gov/water/wsSWIMSDocument.ashx?documentSeqNo=14419514#page=30",
+        "lof_score": 1.3551029545780782,
+        "flagged": true
+      },
+      {
+        "waterbody": "Casco Creek",
+        "date": "2000-06-28",
+        "temperature_C": 15.7,
+        "field_pH": 8.31,
+        "dissolved_oxygen_mg_L": 9.22,
+        "source_table": 16,
+        "source_url": "https://apps.dnr.wi.gov/water/wsSWIMSDocument.ashx?documentSeqNo=14419514#page=30",
+        "lof_score": 1.095902629958177,
+        "flagged": false
+      },
+      {
+        "waterbody": "Casco Creek",
+        "date": "2000-08-01",
+        "temperature_C": 20.5,
+        "field_pH": 8.45,
+        "dissolved_oxygen_mg_L": 8.8,
+        "source_table": 16,
+        "source_url": "https://apps.dnr.wi.gov/water/wsSWIMSDocument.ashx?documentSeqNo=14419514#page=30",
+        "lof_score": 1.155202680521176,
+        "flagged": false
+      }
+    ],
+    "six_feature_compatible_records_verified": 0
+  },
+  "chemistry_validation": {
+    "counts": {
+      "2013-14": {
+        "first_visit": 2069,
+        "complete_plausible": 2000,
+        "unflagged_complete": 1901,
+        "unit_verified_rows": 1901,
+        "unique_sites": 1901
+      },
+      "2018-19": {
+        "first_visit": 1922,
+        "complete_plausible": 1750,
+        "unflagged_complete": 1399,
+        "unit_verified_rows": 1399,
+        "unique_sites": 1397
+      },
+      "2023-24": {
+        "first_visit": 1954,
+        "complete_plausible": 1702,
+        "unflagged_complete": 1129,
+        "unit_verified_rows": 588,
+        "unique_sites": 588
+      }
+    },
+    "seeds": [
+      42,
+      7,
+      11,
+      19,
+      23,
+      31,
+      53,
+      67,
+      83,
+      101
+    ],
+    "lof_neighbors": [
+      10,
+      20,
+      40
+    ],
+    "lof_runs": 30,
+    "comparator_runs_each": 10,
+    "source_hashes": {
+      "NRSA201314_AllDataFiles.zip": "709b2a6e3cd0eb5f748ac41248965c63ec6b4853721c772233a567ad2f108f41",
+      "NRSA 2018-19 Data Files.zip": "4a3aef112ae94f98beac6d08715f4c91b000df6452b3b40eb3459e6bcae0c110",
+      "nrsa2324_waterchemistry (1).csv": "b34d3f9c4b4bdc763cb5e53a856bbab329f1646d248f223f78e9404bc4560d71"
+    },
+    "reference_perturbation_seed": 42,
+    "source_training_cycle": "2013-14",
+    "source_training_count": 1330,
+    "calibration_count": 571,
+    "summary": [
+      {
+        "cycle": "2018-19",
+        "model": "IQR baseline",
+        "scenario": "1.5_iqr",
+        "runs": 10,
+        "min": 0.11617438003474964,
+        "median": 0.13884062549360293,
+        "max": 0.17264255251934923,
+        "new_min": 0.01197339246119734,
+        "new_median": 0.015313823724590472,
+        "new_max": 0.02128060263653484
+      },
+      {
+        "cycle": "2018-19",
+        "model": "IQR baseline",
+        "scenario": "3_iqr",
+        "runs": 10,
+        "min": 0.16235790245691237,
+        "median": 0.24413274660799414,
+        "max": 0.3692702603593693,
+        "new_min": 0.06146351575456053,
+        "new_median": 0.1341944340672374,
+        "new_max": 0.25542460623416674
+      },
+      {
+        "cycle": "2018-19",
+        "model": "IQR baseline",
+        "scenario": "original",
+        "runs": 10,
+        "min": 0.09520400858983537,
+        "median": 0.11345740873299928,
+        "max": 0.14030064423765212,
+        "jaccard_min": 0.6989795918367347,
+        "jaccard_median": 0.85625,
+        "jaccard_max": 0.9708029197080292
+      },
+      {
+        "cycle": "2018-19",
+        "model": "Isolation Forest",
+        "scenario": "1.5_iqr",
+        "runs": 10,
+        "min": 0.16245458853261727,
+        "median": 0.20762912652029697,
+        "max": 0.3001895435160322,
+        "new_min": 0.08224805523992658,
+        "new_median": 0.1058352163848596,
+        "new_max": 0.17070160448115446
+      },
+      {
+        "cycle": "2018-19",
+        "model": "Isolation Forest",
+        "scenario": "3_iqr",
+        "runs": 10,
+        "min": 0.3138063806380638,
+        "median": 0.45118261826182615,
+        "max": 0.6195452878621196,
+        "new_min": 0.24551386623164764,
+        "new_median": 0.3818872660356305,
+        "new_max": 0.5503429962381058
+      },
+      {
+        "cycle": "2018-19",
+        "model": "Isolation Forest",
+        "scenario": "original",
+        "runs": 10,
+        "min": 0.082319255547602,
+        "median": 0.10880458124552612,
+        "max": 0.14459556191839656,
+        "jaccard_min": 0.7151898734177216,
+        "jaccard_median": 0.8616352201257862,
+        "jaccard_max": 0.9
+      },
+      {
+        "cycle": "2018-19",
+        "model": "LOF k=10",
+        "scenario": "1.5_iqr",
+        "runs": 10,
+        "min": 0.468488390459643,
+        "median": 0.5288264097299005,
+        "max": 0.6139630390143738,
+        "new_min": 0.43285539429970277,
+        "new_median": 0.48400863276053624,
+        "new_max": 0.5693396226415094
+      },
+      {
+        "cycle": "2018-19",
+        "model": "LOF k=10",
+        "scenario": "3_iqr",
+        "runs": 10,
+        "min": 0.7940960762742941,
+        "median": 0.8335625229189585,
+        "max": 0.8749541620828749,
+        "new_min": 0.7833722464724393,
+        "new_median": 0.8232201751549596,
+        "new_max": 0.8631382862152093
+      },
+      {
+        "cycle": "2018-19",
+        "model": "LOF k=10",
+        "scenario": "original",
+        "runs": 10,
+        "min": 0.09520400858983537,
+        "median": 0.11596277738010022,
+        "max": 0.1624910522548318,
+        "jaccard_min": 0.6458333333333334,
+        "jaccard_median": 0.7005649717514124,
+        "jaccard_max": 0.7608695652173914
+      },
+      {
+        "cycle": "2018-19",
+        "model": "LOF k=20",
+        "scenario": "1.5_iqr",
+        "runs": 10,
+        "min": 0.4384773337545411,
+        "median": 0.5151239930500711,
+        "max": 0.6421576370241668,
+        "new_min": 0.3998278829604131,
+        "new_median": 0.4690537634630505,
+        "new_max": 0.5907549181122201
+      },
+      {
+        "cycle": "2018-19",
+        "model": "LOF k=20",
+        "scenario": "3_iqr",
+        "runs": 10,
+        "min": 0.8110561056105611,
+        "median": 0.847084708470847,
+        "max": 0.8920975430876421,
+        "new_min": 0.8018414731785428,
+        "new_median": 0.8365334842408221,
+        "new_max": 0.880234128770824
+      },
+      {
+        "cycle": "2018-19",
+        "model": "LOF k=20",
+        "scenario": "original",
+        "runs": 10,
+        "min": 0.0816034359341446,
+        "median": 0.11345740873299928,
+        "max": 0.18539727988546886,
+        "jaccard_min": 0.5945945945945946,
+        "jaccard_median": 0.7692307692307693,
+        "jaccard_max": 0.8074534161490683
+      },
+      {
+        "cycle": "2018-19",
+        "model": "LOF k=40",
+        "scenario": "1.5_iqr",
+        "runs": 10,
+        "min": 0.4085452535144527,
+        "median": 0.4817564365818986,
+        "max": 0.5854525351445269,
+        "new_min": 0.36113037447988905,
+        "new_median": 0.43353673353567534,
+        "new_max": 0.5330416976917349
+      },
+      {
+        "cycle": "2018-19",
+        "model": "LOF k=40",
+        "scenario": "3_iqr",
+        "runs": 10,
+        "min": 0.7864869820315364,
+        "median": 0.8265034836817016,
+        "max": 0.8711037770443711,
+        "new_min": 0.7733508170264273,
+        "new_median": 0.8146584533788553,
+        "new_max": 0.860142888071011
+      },
+      {
+        "cycle": "2018-19",
+        "model": "LOF k=40",
+        "scenario": "original",
+        "runs": 10,
+        "min": 0.08661417322834646,
+        "median": 0.10415175375805297,
+        "max": 0.1481746599856836,
+        "jaccard_min": 0.6730769230769231,
+        "jaccard_median": 0.8058823529411765,
+        "jaccard_max": 0.8616352201257862
+      },
+      {
+        "cycle": "2023-24",
+        "model": "IQR baseline",
+        "scenario": "1.5_iqr",
+        "runs": 10,
+        "min": 0.12520806362123174,
+        "median": 0.1477714074348067,
+        "max": 0.1818013685962641,
+        "new_min": 0.013226957799706068,
+        "new_median": 0.019174024104922777,
+        "new_max": 0.027925531914893616
+      },
+      {
+        "cycle": "2023-24",
+        "model": "IQR baseline",
+        "scenario": "3_iqr",
+        "runs": 10,
+        "min": 0.18078000430941607,
+        "median": 0.2667528549881491,
+        "max": 0.3779357897004956,
+        "new_min": 0.07452041318248893,
+        "new_median": 0.15712113315544193,
+        "new_max": 0.26415584415584414
+      },
+      {
+        "cycle": "2023-24",
+        "model": "IQR baseline",
+        "scenario": "original",
+        "runs": 10,
+        "min": 0.10204081632653061,
+        "median": 0.11819727891156462,
+        "max": 0.141156462585034,
+        "jaccard_min": 0.7469879518072289,
+        "jaccard_median": 0.8732394366197183,
+        "jaccard_max": 0.967741935483871
+      },
+      {
+        "cycle": "2023-24",
+        "model": "Isolation Forest",
+        "scenario": "1.5_iqr",
+        "runs": 10,
+        "min": 0.19844645829480304,
+        "median": 0.25189569077122254,
+        "max": 0.34436841131866097,
+        "new_min": 0.09300341296928327,
+        "new_median": 0.11784064168977429,
+        "new_max": 0.1722488038277512
+      },
+      {
+        "cycle": "2023-24",
+        "model": "Isolation Forest",
+        "scenario": "3_iqr",
+        "runs": 10,
+        "min": 0.34927817280758455,
+        "median": 0.4984917043740573,
+        "max": 0.6574014221073045,
+        "new_min": 0.26326276463262765,
+        "new_median": 0.4072795901952697,
+        "new_max": 0.5701534170153417
+      },
+      {
+        "cycle": "2023-24",
+        "model": "Isolation Forest",
+        "scenario": "original",
+        "runs": 10,
+        "min": 0.11224489795918367,
+        "median": 0.14965986394557823,
+        "max": 0.195578231292517,
+        "jaccard_min": 0.75,
+        "jaccard_median": 0.8333333333333334,
+        "jaccard_max": 0.8787878787878788
+      },
+      {
+        "cycle": "2023-24",
+        "model": "LOF k=10",
+        "scenario": "1.5_iqr",
+        "runs": 10,
+        "min": 0.46606251155909006,
+        "median": 0.5330127612354356,
+        "max": 0.6216016275198817,
+        "new_min": 0.43355515224843716,
+        "new_median": 0.4890199342439795,
+        "new_max": 0.5727678571428572
+      },
+      {
+        "cycle": "2023-24",
+        "model": "LOF k=10",
+        "scenario": "3_iqr",
+        "runs": 10,
+        "min": 0.788623141564318,
+        "median": 0.828377504848093,
+        "max": 0.8644688644688645,
+        "new_min": 0.7766007532956686,
+        "new_median": 0.8147909173378625,
+        "new_max": 0.8498959417273674
+      },
+      {
+        "cycle": "2023-24",
+        "model": "LOF k=10",
+        "scenario": "original",
+        "runs": 10,
+        "min": 0.08333333333333333,
+        "median": 0.11649659863945577,
+        "max": 0.16666666666666666,
+        "jaccard_min": 0.5975609756097561,
+        "jaccard_median": 0.6790123456790124,
+        "jaccard_max": 0.7386363636363636
+      },
+      {
+        "cycle": "2023-24",
+        "model": "LOF k=20",
+        "scenario": "1.5_iqr",
+        "runs": 10,
+        "min": 0.44201960421675607,
+        "median": 0.5221934529313852,
+        "max": 0.6589606066210468,
+        "new_min": 0.3921447666049763,
+        "new_median": 0.47256997945557266,
+        "new_max": 0.6060394889663182
+      },
+      {
+        "cycle": "2023-24",
+        "model": "LOF k=20",
+        "scenario": "3_iqr",
+        "runs": 10,
+        "min": 0.8103856927386339,
+        "median": 0.8466925231631114,
+        "max": 0.8847231200172376,
+        "new_min": 0.7976019184652278,
+        "new_median": 0.8344436422508095,
+        "new_max": 0.873817887057552
+      },
+      {
+        "cycle": "2023-24",
+        "model": "LOF k=20",
+        "scenario": "original",
+        "runs": 10,
+        "min": 0.09693877551020408,
+        "median": 0.12329931972789115,
+        "max": 0.1989795918367347,
+        "jaccard_min": 0.5726495726495726,
+        "jaccard_median": 0.7857142857142857,
+        "jaccard_max": 0.8533333333333334
+      },
+      {
+        "cycle": "2023-24",
+        "model": "LOF k=40",
+        "scenario": "1.5_iqr",
+        "runs": 10,
+        "min": 0.40503051599778067,
+        "median": 0.49334196412058445,
+        "max": 0.5949694840022194,
+        "new_min": 0.34792483997522194,
+        "new_median": 0.4350179575969002,
+        "new_max": 0.537670467247932
+      },
+      {
+        "cycle": "2023-24",
+        "model": "LOF k=40",
+        "scenario": "3_iqr",
+        "runs": 10,
+        "min": 0.7871148459383753,
+        "median": 0.8268692092221503,
+        "max": 0.8717948717948718,
+        "new_min": 0.7717862301396244,
+        "new_median": 0.8130841435044824,
+        "new_max": 0.8609305952690408
+      },
+      {
+        "cycle": "2023-24",
+        "model": "LOF k=40",
+        "scenario": "original",
+        "runs": 10,
+        "min": 0.10034013605442177,
+        "median": 0.12159863945578231,
+        "max": 0.16666666666666666,
+        "jaccard_min": 0.68,
+        "jaccard_median": 0.8428571428571429,
+        "jaccard_max": 0.9305555555555556
+      }
+    ],
+    "limitations": "Original flagged records are not known false positives. Synthetic copies are not independent observations or measured outcomes. Fixed perturbations use seed-42 source training IQRs in transformed feature space. All later survey cycles are retrospective, not prospective or new-site verified; missing documented units and quality flags induce selection. Repeated splits share records; run ranges are descriptive, not confidence intervals. No AMR outcomes, individual scores, geographic outputs or fitted estimators exported."
+  },
+  "supervised_arg": {
+    "scope": "Retrospective same-visit surface-water ARG abundance evaluation; no external watershed or clinical validation; no site-level predictions or fitted artifacts.",
+    "source": {
+      "name": "ARG_Data.xlsx",
+      "sha256": "f2cd9c85ceab63b09d91e1b7d439f0040c385cf86457142aeb03cbb015f7348f",
+      "doi": "10.23719/1524805"
+    },
+    "lof_reference_sha256": "9ca0455fef605cb4ca5a74eb71d7361fcb4daae69276b1d9b25f2dd60b3b7d55",
+    "versions": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "sklearn": "1.8.0",
+      "scipy": "1.17.0"
+    },
+    "counts": {
+      "total": 287,
+      "sites": 12,
+      "dates": 25,
+      "valid_common_predictors": 287,
+      "primary_quantified": 281,
+      "primary_below_loq_text": 6
+    },
+    "primary_target": "sul1, log10 qPCR copies/mL",
+    "primary_model": "Ridge: 5 water + E. coli",
+    "feature_definitions": {
+      "3 field": [
+        "Temperature (°C)",
+        "pH",
+        "Dissolved Oxygen (mg/L)"
+      ],
+      "5 water": [
+        "Temperature (°C)",
+        "pH",
+        "Dissolved Oxygen (mg/L)",
+        "Conductivity (µS/cm)",
+        "Turbidity (NTU)"
+      ],
+      "5 water + E. coli": [
+        "Temperature (°C)",
+        "pH",
+        "Dissolved Oxygen (mg/L)",
+        "Conductivity (µS/cm)",
+        "Turbidity (NTU)",
+        "E. coli (MPN/100 mL)"
+      ]
+    },
+    "crossed": {
+      "baseline": {
+        "n": 281,
+        "mae_log10": 0.7430469081061554,
+        "rmse_log10": 0.8965282027168456,
+        "median_abs_log10": 0.697185578640636,
+        "r2": -0.15914484702370646,
+        "within_factor_10_share": 0.7188612099644128,
+        "median_error_factor": 4.979498187655531
+      },
+      "results": [
+        {
+          "feature_set": "3 field",
+          "model": "Ridge",
+          "n": 281,
+          "mae_log10": 0.8515932456402238,
+          "rmse_log10": 1.0204621758041454,
+          "median_abs_log10": 0.7861286063630173,
+          "r2": -0.5017706785678278,
+          "within_factor_10_share": 0.6476868327402135,
+          "median_error_factor": 6.111229681820033,
+          "mae_improvement_pct": -14.608275244792601
+        },
+        {
+          "feature_set": "3 field",
+          "model": "Random Forest",
+          "n": 281,
+          "mae_log10": 0.8527562380047599,
+          "rmse_log10": 1.0080633918762227,
+          "median_abs_log10": 0.8209007480842465,
+          "r2": -0.46549885632145394,
+          "within_factor_10_share": 0.6263345195729537,
+          "median_error_factor": 6.620651806950482,
+          "mae_improvement_pct": -14.764791926559084
+        },
+        {
+          "feature_set": "3 field",
+          "model": "HistGradientBoosting",
+          "n": 281,
+          "mae_log10": 0.8714040477653997,
+          "rmse_log10": 1.0245183920693937,
+          "median_abs_log10": 0.8504969220744343,
+          "r2": -0.5137331271650907,
+          "within_factor_10_share": 0.594306049822064,
+          "median_error_factor": 7.0875628334611065,
+          "mae_improvement_pct": -17.274432913851335
+        },
+        {
+          "feature_set": "5 water",
+          "model": "Ridge",
+          "n": 281,
+          "mae_log10": 0.8356690273904941,
+          "rmse_log10": 1.036862941553989,
+          "median_abs_log10": 0.7035353306045979,
+          "r2": -0.5504312103591997,
+          "within_factor_10_share": 0.6725978647686833,
+          "median_error_factor": 5.052837489720137,
+          "mae_improvement_pct": -12.46517794151245
+        },
+        {
+          "feature_set": "5 water",
+          "model": "Random Forest",
+          "n": 281,
+          "mae_log10": 0.7706278463522636,
+          "rmse_log10": 0.9509652686319982,
+          "median_abs_log10": 0.7001184166721925,
+          "r2": -0.30418472259095863,
+          "within_factor_10_share": 0.6725978647686833,
+          "median_error_factor": 5.013239082080733,
+          "mae_improvement_pct": -3.71187040080756
+        },
+        {
+          "feature_set": "5 water",
+          "model": "HistGradientBoosting",
+          "n": 281,
+          "mae_log10": 0.7774507323961601,
+          "rmse_log10": 0.9603957534896946,
+          "median_abs_log10": 0.7377412851855762,
+          "r2": -0.33017952641297077,
+          "within_factor_10_share": 0.6761565836298933,
+          "median_error_factor": 5.466901954835835,
+          "mae_improvement_pct": -4.630101264762909
+        },
+        {
+          "feature_set": "5 water + E. coli",
+          "model": "Ridge",
+          "n": 281,
+          "mae_log10": 0.6865042581202935,
+          "rmse_log10": 0.8442223652948899,
+          "median_abs_log10": 0.5702572250143865,
+          "r2": -0.02783523987734382,
+          "within_factor_10_share": 0.7793594306049823,
+          "median_error_factor": 3.717553480853094,
+          "mae_improvement_pct": 7.6095666867082805
+        },
+        {
+          "feature_set": "5 water + E. coli",
+          "model": "Random Forest",
+          "n": 281,
+          "mae_log10": 0.6968189137455242,
+          "rmse_log10": 0.8641139959620088,
+          "median_abs_log10": 0.6020443885210525,
+          "r2": -0.07684172655196941,
+          "within_factor_10_share": 0.7615658362989324,
+          "median_error_factor": 3.999856295419039,
+          "mae_improvement_pct": 6.22140996164765
+        },
+        {
+          "feature_set": "5 water + E. coli",
+          "model": "HistGradientBoosting",
+          "n": 281,
+          "mae_log10": 0.6919864218139299,
+          "rmse_log10": 0.8568164231742241,
+          "median_abs_log10": 0.6102917425449239,
+          "r2": -0.058730346518022225,
+          "within_factor_10_share": 0.7544483985765125,
+          "median_error_factor": 4.076540323471822,
+          "mae_improvement_pct": 6.871771584699293
+        },
+        {
+          "feature_set": "LOF only",
+          "model": "Ridge",
+          "n": 281,
+          "mae_log10": 0.7406422211853382,
+          "rmse_log10": 0.8964199411601046,
+          "median_abs_log10": 0.6778732759310988,
+          "r2": -0.15886491550937376,
+          "within_factor_10_share": 0.7224199288256228,
+          "median_error_factor": 4.762919878818026,
+          "mae_improvement_pct": 0.3236251836302162
+        }
+      ],
+      "folds": 20,
+      "train_rows_range": [
+        161,
+        178
+      ],
+      "test_rows_range": [
+        10,
+        15
+      ],
+      "n_test": 281,
+      "primary_bootstrap": {
+        "log10_mae_reduction": 0.05654264998586188,
+        "approx_cluster_bootstrap_ci95": [
+          -0.07296981385708588,
+          0.17848814192516615
+        ],
+        "replicates": 2000,
+        "site_clusters": 12,
+        "date_clusters": 25
+      },
+      "fecal_indicator_increment_bootstrap": {
+        "log10_mae_reduction": 0.1491647692702006,
+        "approx_cluster_bootstrap_ci95": [
+          0.049002399918518326,
+          0.25979815079842006
+        ],
+        "replicates": 2000,
+        "site_clusters": 12,
+        "date_clusters": 25
+      }
+    },
+    "chronological": {
+      "baseline": {
+        "n": 57,
+        "mae_log10": 0.6698626676690584,
+        "rmse_log10": 0.8020581330799371,
+        "median_abs_log10": 0.6675765261717475,
+        "r2": -0.12494380877566957,
+        "within_factor_10_share": 0.7894736842105263,
+        "median_error_factor": 4.651323289938164
+      },
+      "results": [
+        {
+          "feature_set": "3 field",
+          "model": "Ridge",
+          "n": 57,
+          "mae_log10": 0.809188245870413,
+          "rmse_log10": 0.9889545480346499,
+          "median_abs_log10": 0.7256779002137637,
+          "r2": -0.7102980473768381,
+          "within_factor_10_share": 0.7192982456140351,
+          "median_error_factor": 5.317137610128479,
+          "mae_improvement_pct": -20.799125690370257
+        },
+        {
+          "feature_set": "3 field",
+          "model": "Random Forest",
+          "n": 57,
+          "mae_log10": 0.8098677907145458,
+          "rmse_log10": 0.9598747935929243,
+          "median_abs_log10": 0.6648431622962225,
+          "r2": -0.6111957595674349,
+          "within_factor_10_share": 0.6842105263157895,
+          "median_error_factor": 4.622140708902565,
+          "mae_improvement_pct": -20.900571087603304
+        },
+        {
+          "feature_set": "3 field",
+          "model": "HistGradientBoosting",
+          "n": 57,
+          "mae_log10": 0.8159997745638672,
+          "rmse_log10": 0.9763645257404857,
+          "median_abs_log10": 0.689400463702484,
+          "r2": -0.6670288634795456,
+          "within_factor_10_share": 0.6842105263157895,
+          "median_error_factor": 4.891031543468091,
+          "mae_improvement_pct": -21.815980192376827
+        },
+        {
+          "feature_set": "5 water",
+          "model": "Ridge",
+          "n": 57,
+          "mae_log10": 0.742814791062444,
+          "rmse_log10": 0.9292423490336517,
+          "median_abs_log10": 0.6414947688694368,
+          "r2": -0.5100006136488129,
+          "within_factor_10_share": 0.7894736842105263,
+          "median_error_factor": 4.380208351236381,
+          "mae_improvement_pct": -10.89060891350151
+        },
+        {
+          "feature_set": "5 water",
+          "model": "Random Forest",
+          "n": 57,
+          "mae_log10": 0.7302012324941285,
+          "rmse_log10": 0.922370533325018,
+          "median_abs_log10": 0.5927312276974215,
+          "r2": -0.4877500594071704,
+          "within_factor_10_share": 0.6842105263157895,
+          "median_error_factor": 3.9149951438580577,
+          "mae_improvement_pct": -9.007602264958582
+        },
+        {
+          "feature_set": "5 water",
+          "model": "HistGradientBoosting",
+          "n": 57,
+          "mae_log10": 0.7595161390327819,
+          "rmse_log10": 0.9595021389889286,
+          "median_abs_log10": 0.5894015084434425,
+          "r2": -0.609944965254346,
+          "within_factor_10_share": 0.6666666666666666,
+          "median_error_factor": 3.8850937978934446,
+          "mae_improvement_pct": -13.383858466944186
+        },
+        {
+          "feature_set": "5 water + E. coli",
+          "model": "Ridge",
+          "n": 57,
+          "mae_log10": 0.6362482364419527,
+          "rmse_log10": 0.7765562939927712,
+          "median_abs_log10": 0.5336146751835922,
+          "r2": -0.05454477404196001,
+          "within_factor_10_share": 0.8596491228070176,
+          "median_error_factor": 3.4167615814963366,
+          "mae_improvement_pct": 5.018107867404353
+        },
+        {
+          "feature_set": "5 water + E. coli",
+          "model": "Random Forest",
+          "n": 57,
+          "mae_log10": 0.6613937031745742,
+          "rmse_log10": 0.8317005369166895,
+          "median_abs_log10": 0.5758600850259703,
+          "r2": -0.2096315326715006,
+          "within_factor_10_share": 0.8245614035087719,
+          "median_error_factor": 3.765824573246563,
+          "mae_improvement_pct": 1.2642836962319381
+        },
+        {
+          "feature_set": "5 water + E. coli",
+          "model": "HistGradientBoosting",
+          "n": 57,
+          "mae_log10": 0.6635034406954623,
+          "rmse_log10": 0.8383557734725193,
+          "median_abs_log10": 0.5694724868098686,
+          "r2": -0.22906783954449494,
+          "within_factor_10_share": 0.8070175438596491,
+          "median_error_factor": 3.7108422002059203,
+          "mae_improvement_pct": 0.9493329424857366
+        },
+        {
+          "feature_set": "LOF only",
+          "model": "Ridge",
+          "n": 57,
+          "mae_log10": 0.6790090912892751,
+          "rmse_log10": 0.8110120378169999,
+          "median_abs_log10": 0.6714179355440857,
+          "r2": -0.15020098913648794,
+          "within_factor_10_share": 0.7894736842105263,
+          "median_error_factor": 4.692647534867058,
+          "mae_improvement_pct": -1.365417728389584
+        }
+      ],
+      "folds": 4,
+      "train_rows_range": [
+        164,
+        178
+      ],
+      "test_rows_range": [
+        13,
+        15
+      ],
+      "n_test": 57,
+      "primary_bootstrap": {
+        "log10_mae_reduction": 0.03361443122710574,
+        "approx_cluster_bootstrap_ci95": [
+          -0.14090727804125108,
+          0.18188494690598475
+        ],
+        "replicates": 2000,
+        "site_clusters": 12,
+        "date_clusters": 5
+      },
+      "fecal_indicator_increment_bootstrap": {
+        "log10_mae_reduction": 0.10656655462049111,
+        "approx_cluster_bootstrap_ci95": [
+          -0.08406212358034834,
+          0.32001441031090916
+        ],
+        "replicates": 2000,
+        "site_clusters": 12,
+        "date_clusters": 5
+      }
+    },
+    "secondary_genes": [
+      {
+        "gene": "sul2",
+        "quantified": 274,
+        "below_loq_text": 13,
+        "excluded_total": 13,
+        "baseline": {
+          "n": 274,
+          "mae_log10": 0.8618469903330821,
+          "rmse_log10": 1.055869069383168,
+          "median_abs_log10": 0.7400650375485891,
+          "r2": -0.17669976689973388,
+          "within_factor_10_share": 0.6386861313868614,
+          "median_error_factor": 5.496231762332711
+        },
+        "ridge": {
+          "feature_set": "5 water + E. coli",
+          "model": "Ridge",
+          "n": 274,
+          "mae_log10": 0.814245776789856,
+          "rmse_log10": 1.0288930171726012,
+          "median_abs_log10": 0.6647925595079314,
+          "r2": -0.11734160751638756,
+          "within_factor_10_share": 0.6934306569343066,
+          "median_error_factor": 4.621602181263542,
+          "mae_improvement_pct": 5.5231629369419055
+        },
+        "train_rows_range": [
+          156,
+          175
+        ],
+        "test_rows_range": [
+          9,
+          15
+        ]
+      },
+      {
+        "gene": "tetM",
+        "quantified": 251,
+        "below_loq_text": 30,
+        "excluded_total": 36,
+        "baseline": {
+          "n": 251,
+          "mae_log10": 0.7766331819082565,
+          "rmse_log10": 0.943411154714284,
+          "median_abs_log10": 0.7417628397203448,
+          "r2": -0.1944471646168089,
+          "within_factor_10_share": 0.6932270916334662,
+          "median_error_factor": 5.517760421818245
+        },
+        "ridge": {
+          "feature_set": "5 water + E. coli",
+          "model": "Ridge",
+          "n": 251,
+          "mae_log10": 0.6459573179689123,
+          "rmse_log10": 0.8184061078430951,
+          "median_abs_log10": 0.5175180131941577,
+          "r2": 0.10111806226753084,
+          "within_factor_10_share": 0.8007968127490039,
+          "median_error_factor": 3.2924410907925776,
+          "mae_improvement_pct": 16.825943956999367
+        },
+        "train_rows_range": [
+          139,
+          163
+        ],
+        "test_rows_range": [
+          7,
+          15
+        ]
+      },
+      {
+        "gene": "tetW",
+        "quantified": 226,
+        "below_loq_text": 37,
+        "excluded_total": 61,
+        "baseline": {
+          "n": 226,
+          "mae_log10": 0.957986769440341,
+          "rmse_log10": 1.1459595775326166,
+          "median_abs_log10": 0.8903718252187041,
+          "r2": -0.27594352232604114,
+          "within_factor_10_share": 0.5442477876106194,
+          "median_error_factor": 7.76911992322669
+        },
+        "ridge": {
+          "feature_set": "5 water + E. coli",
+          "model": "Ridge",
+          "n": 226,
+          "mae_log10": 0.7180603841654336,
+          "rmse_log10": 0.8959674251120336,
+          "median_abs_log10": 0.6512665240090552,
+          "r2": 0.22003108504875224,
+          "within_factor_10_share": 0.7389380530973452,
+          "median_error_factor": 4.479881475652263,
+          "mae_improvement_pct": 25.044853742090112
+        },
+        "train_rows_range": [
+          123,
+          149
+        ],
+        "test_rows_range": [
+          6,
+          15
+        ]
+      },
+      {
+        "gene": "ampC",
+        "quantified": 155,
+        "below_loq_text": 88,
+        "excluded_total": 132,
+        "baseline": {
+          "n": 155,
+          "mae_log10": 0.5859878101028819,
+          "rmse_log10": 0.759449235889933,
+          "median_abs_log10": 0.5320575280473447,
+          "r2": -0.15084864721423963,
+          "within_factor_10_share": 0.864516129032258,
+          "median_error_factor": 3.404532842539871
+        },
+        "ridge": {
+          "feature_set": "5 water + E. coli",
+          "model": "Ridge",
+          "n": 155,
+          "mae_log10": 0.7348478271469807,
+          "rmse_log10": 0.9192093639377152,
+          "median_abs_log10": 0.6383973555372562,
+          "r2": -0.685969028319529,
+          "within_factor_10_share": 0.7354838709677419,
+          "median_error_factor": 4.3490795902612325,
+          "mae_improvement_pct": -25.403261719380033
+        },
+        "train_rows_range": [
+          71,
+          107
+        ],
+        "test_rows_range": [
+          1,
+          15
+        ]
+      },
+      {
+        "gene": "blaSHV",
+        "quantified": 131,
+        "below_loq_text": 120,
+        "excluded_total": 156,
+        "baseline": {
+          "n": 131,
+          "mae_log10": 0.5472477256674887,
+          "rmse_log10": 0.753994124671821,
+          "median_abs_log10": 0.3992836853060171,
+          "r2": -0.10657414633231799,
+          "within_factor_10_share": 0.8320610687022901,
+          "median_error_factor": 2.507746802319616
+        },
+        "ridge": {
+          "feature_set": "5 water + E. coli",
+          "model": "Ridge",
+          "n": 131,
+          "mae_log10": 0.7472021319056025,
+          "rmse_log10": 0.9946049911889695,
+          "median_abs_log10": 0.6010988534402033,
+          "r2": -0.9255103810955592,
+          "within_factor_10_share": 0.7480916030534351,
+          "median_error_factor": 3.991157381325997,
+          "mae_improvement_pct": -36.538188622753154
+        },
+        "train_rows_range": [
+          48,
+          92
+        ],
+        "test_rows_range": [
+          1,
+          15
+        ]
+      }
+    ],
+    "limitations": [
+      "Quantified-only labels exclude below-quantification and missing outcomes, cannot diagnose nondetects.",
+      "E. coli MPN is a separate concurrent laboratory result, not chemical input or direct AMR measure.",
+      "Crossed folds exclude held-out site and date from fitting, but are retrospective, spatially related and may use later dates. Chronological sensitivity uses same study, not new watershed.",
+      "Fixed candidate settings; best observed alternative may be optimistically ranked. Cluster bootstrap holds predictions fixed and is approximate, not full retraining uncertainty.",
+      "No deployment by ZIP; target is gene copies/mL in historical surface-water samples, not antibiotic-resistant infections, exposure, or tap-water safety. National six-variable chemistry linkage remains unresolved."
+    ]
+  },
+  "adjusted_associations": {
+    "scope": "Retrospective exploratory study; environmental anomalies vs measured laboratory outcomes, not AMR detection/prediction or drinking-water safety.",
+    "sources": {
+      "proctor": {
+        "filename": "ARG_Data.xlsx",
+        "sha256": "f2cd9c85ceab63b09d91e1b7d439f0040c385cf86457142aeb03cbb015f7348f"
+      },
+      "master": {
+        "filename": "NARMS_EFLMR_masterdata_Final.xlsx",
+        "sha256": "b0bff275d91d34670469dc9a59927e682f655a7250de0ec16dde6656db9fc615"
+      },
+      "culture": {
+        "filename": "Watershed Study_E.coli_Entero_Final.xlsx",
+        "sha256": "cc2618565ac93a1ecc748c4113fe965e489edea25d5a326f306698105b8f0d3e"
+      },
+      "storm": {
+        "filename": "stormwater_dataset.xlsx",
+        "sha256": "caca3b5e32121416d78878af367c6b2ee15f44c9467881b3cf27e3e123cc9c25"
+      },
+      "nrsa": {
+        "filename": "NRSA201314_AllDataFiles.zip",
+        "sha256": "709b2a6e3cd0eb5f748ac41248965c63ec6b4853721c772233a567ad2f108f41"
+      }
+    },
+    "versions": {
+      "pandas": "2.2.3",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "sklearn": "1.8.0"
+    },
+    "national_linkage": {
+      "verified_exact_UID_matches": 0,
+      "status": "National identifier audit: no verified join. Neither this nor six-variable LOF association tested."
+    },
+    "proctor": {
+      "rows": 287,
+      "sites": 12,
+      "dates": 25,
+      "flagged_all": 19,
+      "threshold": 1.2578779188977214,
+      "model_sha256": "9ca0455fef605cb4ca5a74eb71d7361fcb4daae69276b1d9b25f2dd60b3b7d55",
+      "model_training_count": 270,
+      "model_calibration_count": 96,
+      "primary_endpoint": "sul1",
+      "genes": [
+        {
+          "endpoint": "sul1",
+          "unit": "copies/mL",
+          "n": 281,
+          "sites": 12,
+          "dates": 25,
+          "pooled_spearman_rho": -0.025220932622310673,
+          "between_site_median_rho": -0.06993006993006995,
+          "flagged_n": 19,
+          "unflagged_n": 262,
+          "flagged_median": 988.7755126953125,
+          "unflagged_median": 1833.3857727050781,
+          "adjusted_rank_rho": 0.10852554633778305,
+          "cluster_se": 0.11892083563667953,
+          "cluster_p": 0.3810261239331963,
+          "cluster_ci95": [
+            -0.15321744812424554,
+            0.37026854079981164
+          ],
+          "cluster_df": 11,
+          "cluster_variance": 0.01414216514852615,
+          "not_quantified_or_missing": 6,
+          "below_loq_text": 6,
+          "bh_q": 0.7729618120264136
+        },
+        {
+          "endpoint": "sul2",
+          "unit": "copies/mL",
+          "n": 274,
+          "sites": 12,
+          "dates": 25,
+          "pooled_spearman_rho": -0.015312278961914,
+          "between_site_median_rho": 0.10489510489510491,
+          "flagged_n": 19,
+          "unflagged_n": 255,
+          "flagged_median": 290.18341064453125,
+          "unflagged_median": 927.0320587158203,
+          "adjusted_rank_rho": 0.031037085881082286,
+          "cluster_se": 0.12414474585660772,
+          "cluster_p": 0.8071893545504498,
+          "cluster_ci95": [
+            -0.24220365745265926,
+            0.3042778292148238
+          ],
+          "cluster_df": 11,
+          "cluster_variance": 0.01541191792380172,
+          "not_quantified_or_missing": 13,
+          "below_loq_text": 13,
+          "bh_q": 0.8071893545504499
+        },
+        {
+          "endpoint": "tetM",
+          "unit": "copies/mL",
+          "n": 251,
+          "sites": 12,
+          "dates": 25,
+          "pooled_spearman_rho": -0.04912843862644659,
+          "between_site_median_rho": -0.20979020979020982,
+          "flagged_n": 16,
+          "unflagged_n": 235,
+          "flagged_median": 90.48918263117471,
+          "unflagged_median": 244.01114654541016,
+          "adjusted_rank_rho": 0.08217333197560886,
+          "cluster_se": 0.08530693190355634,
+          "cluster_p": 0.3561119873740099,
+          "cluster_ci95": [
+            -0.10558595919706662,
+            0.26993262314828437
+          ],
+          "cluster_df": 11,
+          "cluster_variance": 0.0072772726307979985,
+          "not_quantified_or_missing": 36,
+          "below_loq_text": 30,
+          "bh_q": 0.7729618120264136
+        },
+        {
+          "endpoint": "tetW",
+          "unit": "copies/mL",
+          "n": 226,
+          "sites": 12,
+          "dates": 25,
+          "pooled_spearman_rho": -0.04091068574324588,
+          "between_site_median_rho": -0.3706293706293707,
+          "flagged_n": 12,
+          "unflagged_n": 214,
+          "flagged_median": 225.45018768310547,
+          "unflagged_median": 675.9850082397461,
+          "adjusted_rank_rho": 0.06438058946917674,
+          "cluster_se": 0.08411632116720126,
+          "cluster_p": 0.46015479506312656,
+          "cluster_ci95": [
+            -0.12075818514133543,
+            0.24951936407968892
+          ],
+          "cluster_df": 11,
+          "cluster_variance": 0.007075555486703752,
+          "not_quantified_or_missing": 61,
+          "below_loq_text": 37,
+          "bh_q": 0.7729618120264136
+        },
+        {
+          "endpoint": "ampC",
+          "unit": "copies/mL",
+          "n": 155,
+          "sites": 12,
+          "dates": 25,
+          "pooled_spearman_rho": 0.1571557474783281,
+          "between_site_median_rho": -0.1398601398601399,
+          "flagged_n": 7,
+          "unflagged_n": 148,
+          "flagged_median": 135.4958782196045,
+          "unflagged_median": 112.0296688079834,
+          "adjusted_rank_rho": 0.060577500402970184,
+          "cluster_se": 0.0964130123956249,
+          "cluster_p": 0.5426245998545292,
+          "cluster_ci95": [
+            -0.15162610911953145,
+            0.27278110992547183
+          ],
+          "cluster_df": 11,
+          "cluster_variance": 0.00929546895919892,
+          "not_quantified_or_missing": 132,
+          "below_loq_text": 88,
+          "bh_q": 0.7729618120264136
+        },
+        {
+          "endpoint": "blaSHV",
+          "unit": "copies/mL",
+          "n": 131,
+          "sites": 12,
+          "dates": 25,
+          "pooled_spearman_rho": 0.10420689774905122,
+          "between_site_median_rho": 0.013986013986013986,
+          "flagged_n": 7,
+          "unflagged_n": 124,
+          "flagged_median": 120.73544692993164,
+          "unflagged_median": 66.20422053337097,
+          "adjusted_rank_rho": 0.06726164812960876,
+          "cluster_se": 0.14162789229146444,
+          "cluster_p": 0.6441348433553447,
+          "cluster_ci95": [
+            -0.24445924105896144,
+            0.378982537318179
+          ],
+          "cluster_df": 11,
+          "cluster_variance": 0.020058459874922656,
+          "not_quantified_or_missing": 156,
+          "below_loq_text": 120,
+          "bh_q": 0.7729618120264136
+        }
+      ],
+      "normalization_sensitivity": {
+        "endpoint": "sul1/16S",
+        "unit": "copies per 16S copy",
+        "n": 281,
+        "sites": 12,
+        "dates": 25,
+        "pooled_spearman_rho": 0.10240402816688118,
+        "between_site_median_rho": -0.2797202797202798,
+        "flagged_n": 19,
+        "unflagged_n": 262,
+        "flagged_median": 0.0006197782000873186,
+        "unflagged_median": 0.002015048355701519,
+        "adjusted_rank_rho": 0.09453198784550382,
+        "cluster_se": 0.09753211750251742,
+        "cluster_p": 0.3532545321109557,
+        "cluster_ci95": [
+          -0.120134755409851,
+          0.3091987311008586
+        ],
+        "cluster_df": 11,
+        "cluster_variance": 0.009512513944524865
+      }
+    },
+    "east_fork": {
+      "master_culture_joined": 573,
+      "surface_nonduplicate_noneffluent": 510,
+      "surface_site_name_date_id_agreement": 509,
+      "outcome_screened": 491,
+      "matched_eligible": 437,
+      "LODO_previous_replay": {
+        "n": 453,
+        "flagged": 109
+      },
+      "training_count": 180,
+      "calibration_count": 64,
+      "threshold": 1.1500013617795954,
+      "training_sources": [
+        "NRSA 2013-14 field",
+        "urban stormwater"
+      ],
+      "result": {
+        "endpoint": "culture-reported ESBL E. coli fraction",
+        "unit": "%",
+        "n": 437,
+        "sites": 35,
+        "dates": 41,
+        "pooled_spearman_rho": -0.1372426968748963,
+        "between_site_median_rho": -0.32967424893036384,
+        "flagged_n": 101,
+        "unflagged_n": 336,
+        "flagged_median": 0.0,
+        "unflagged_median": 0.0,
+        "adjusted_rank_rho": -0.002957622520007478,
+        "cluster_se": 0.07626475556048118,
+        "cluster_p": 0.9692918260497444,
+        "cluster_ci95": [
+          -0.1579462532622533,
+          0.15203100822223836
+        ],
+        "cluster_df": 34,
+        "cluster_variance": 0.005816312940699945
+      }
+    },
+    "interpretation_limits": [
+      "Quantified-only analysis excludes censored and missing outcomes; selection bias possible. qPCR gene-copy concentrations do not demonstrate viable resistance or clinical infection risk. sul1/16S is not a fraction of viable resistant cells.",
+      "Site/date fixed effects address stable location differences and shared sampling-day shocks; remaining unmeasured confounding and spatial/temporal dependence possible. Two-way clustered inference is approximate, especially with 12 sites; no independent prospective replication.",
+      "Proctor was previously used for environmental test only (not model fitting/calibration), and East Fork outcome test uses different LOF and different culture endpoint; cannot combine or claim replication.",
+      "No source-water treatment assessment, no AMR diagnosis, no national/ZIP extrapolation."
+    ]
+  }
+}

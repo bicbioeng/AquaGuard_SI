@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>AquaGuard SI | Water and antibiotic resistance</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#17314c;background:#f3f7fb;font-size:16px;line-height:1.55}
+*{box-sizing:border-box}body{margin:0}header{background:white;border-bottom:1px solid #dce6ee;padding:17px 24px}
+.brand{max-width:1000px;margin:auto;display:flex;align-items:center;gap:11px;font-size:18px;font-weight:750;letter-spacing:-.4px}
+.mark{width:33px;height:33px;border-radius:10px;background:#1665b6;color:white;display:grid;place-items:center;font-size:20px;font-weight:800}
+main{max-width:1040px;margin:0 auto;padding:42px 20px 50px}h1{font-size:clamp(27px,5vw,36px);line-height:1.15;letter-spacing:-1.3px;margin:0 0 12px}p{margin:0 0 16px}.muted{color:#536b83}
+.search{background:white;border:1px solid #d8e4ef;border-radius:16px;padding:24px;margin:25px 0 18px;box-shadow:0 5px 18px #274e7510}
+label{display:block;font-weight:700;margin-bottom:9px}.controls{display:flex;gap:10px}input{font:inherit;min-width:0;width:100%;padding:12px 13px;border:1px solid #9cacc1;border-radius:9px;outline-offset:3px;background:#fff;color:#18324b;letter-spacing:1px}
+button,.button{font:inherit;cursor:pointer;background:#1765b1;color:white;border:1px solid #1765b1;border-radius:9px;font-weight:700;padding:11px 16px;text-decoration:none;display:inline-block;text-align:center;white-space:nowrap}
+button:hover,.button:hover{background:#0b4d8e}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #74b4ed;outline-offset:3px}
+.field-note{font-size:13px;color:#5e748b;margin:9px 0 0}.error{font-size:14px;color:#ac2626;margin:9px 0 0}.results{margin-top:24px}
+.result-heading{font-size:21px;margin:0 0 14px}.card{background:white;border:1px solid #d7e4ee;border-radius:14px;margin:0 0 12px;padding:20px}
+.card h3{margin:0 0 9px;font-size:17px;letter-spacing:-.2px}.state{display:inline-block;background:#eef2f6;color:#344e65;border-radius:6px;padding:5px 9px;margin-bottom:10px;font-weight:700;font-size:14px}.card p{margin-bottom:11px}.card p:last-child{margin-bottom:0}
+ul{padding-left:22px;margin:8px 0 12px}li{padding:3px 0}.text-link,a{color:#135b9f;text-underline-offset:3px}.secondary{font-size:14px}.small{font-size:13px;color:#597087}
+.evidence-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.evidence-stat{border:1px solid #d4e3f0;border-radius:10px;background:#f3f8fc;padding:12px}.evidence-stat strong{display:block;font-size:26px;line-height:1.2;color:#1765b1}.evidence-stat span{font-size:13px;color:#536b83}.info-state{background:#e9f2fc;color:#16558f}.scope{font-size:13px;color:#536b83;border-top:1px solid #dce6ee;padding-top:11px;margin-top:13px}.footer-note{border-top:1px solid #d8e4ef;margin-top:25px;padding-top:15px;font-size:13px;color:#566c81}details{margin-top:16px}summary{font-weight:650;color:#195a98;cursor:pointer}details p{margin-top:10px;margin-bottom:8px;font-size:14px}.privacy{margin:16px 0 0;font-size:12px;color:#567087}
+.finding{border:1px solid #c9dcec;border-radius:10px;background:#f3f8fc;padding:13px;margin:14px 0 10px}.finding strong.metric{display:block;font-size:26px;line-height:1.2;color:#1765b1;margin-bottom:5px}.finding p{margin:0 0 7px}.finding p:last-child{margin:0}.marker-table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:14px;table-layout:fixed}.marker-table th,.marker-table td{padding:9px 6px;text-align:left;border-bottom:1px solid #e1e9f1;vertical-align:top;overflow-wrap:anywhere}.marker-table th{font-size:12px;font-weight:650;color:#536b83;background:#f3f7fb}.marker-table th:first-child{width:21%}.marker-table th:nth-child(2){width:44%}.marker-table th:nth-child(3){width:35%}.marker-table td:first-child{font-weight:700}.marker-values-table th:first-child{width:30%}.marker-values-table th:nth-child(2){width:24%}.marker-values-table th:nth-child(3){width:26%}.marker-values-table th:nth-child(4){width:20%}.marker-values-table td{font-size:13px}.marker-desc{font-size:11px;line-height:1.3;font-weight:400;display:block;margin-top:3px;color:#536b83}.marker-values-table td:first-child i{font-weight:750;font-size:14px}.marker-values-table td:nth-child(2){font-variant-numeric:tabular-nums}.marker-higher{color:#17588d;font-weight:700}.marker-comparison{color:#556c82}.benchmark{font-size:13px;background:#f3f5f7;border:1px solid #dbe4eb;border-radius:9px;padding:11px;color:#405971;margin:12px 0}.benchmark p{margin-bottom:8px}.roles{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:7px;margin:12px 0 17px}.roles button{white-space:normal;min-height:44px;font-size:14px;line-height:1.25;padding:9px 8px;background:#f3f7fc;color:#214b72;border:1px solid #c6d9eb}.roles button[aria-pressed="true"]{background:#1765b1;border-color:#1765b1;color:#fff}.roles button:hover:not([aria-pressed="true"]){background:#e5effa}.actions{padding-left:20px;margin:8px 0 11px}.actions li{margin-bottom:5px}.role-content h4{font-size:15px;margin:0 0 7px}.role-content .sources{font-size:13px;color:#536b83}.role-content .sources a{display:inline-block;margin:2px 8px 2px 0}.role-notice{font-size:13px;color:#536b83;border-top:1px solid #dce6ee;padding-top:11px;margin-top:12px}
+.model-performance{margin-top:24px}.model-performance>summary{font-size:17px;color:#195a98}.model-performance>p:first-of-type{margin-top:12px}.ai-highlight{border-color:#bed8ef;background:#f3f8fc}.ai-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;margin:10px 0 12px}.ai-table caption{text-align:left;font-weight:750;padding:0 0 8px;color:#17314c}.ai-table th,.ai-table td{padding:9px 6px;border-bottom:1px solid #dfe9f1;text-align:right;vertical-align:middle;overflow-wrap:anywhere}.ai-table thead th{background:#f3f7fb;color:#536b83;font-size:12px}.ai-table th:first-child{text-align:left;width:44%}.ai-table tbody th{font-weight:600}.ai-table .ai-leading{background:#edf5fc;color:#1765b1;font-weight:750}.ai-cohort-count{display:block;font-size:11px;color:#597087;font-weight:400}.ai-field-table th:first-child{width:40%}.ai-divider{border:0;border-top:1px solid #dce6ee;margin:16px 0}[hidden]{display:none!important}
+@media(max-width:360px){.roles{grid-template-columns:1fr}}
+@media(max-width:440px){main{padding:30px 15px}.search,.card{padding:17px}.controls{flex-direction:column}.controls button{width:100%}header{padding:14px 16px}.button{white-space:normal}}
+
+/* Evidence-first layout; blue indicates information, never risk level. */
+.example-link{background:none;border:0;padding:0;color:#135b9f;font-size:inherit;text-decoration:underline;font-weight:650;white-space:normal;display:inline}.example-link:hover{background:none;color:#0b4d8e}.section-title{font-size:21px!important;line-height:1.25;margin:0 0 12px!important}.county-name{font-size:23px;letter-spacing:-.5px;margin:0 0 4px}.scope-alert{padding:13px 15px;background:#f3f5f7;border:1px solid #dbe4eb;border-left:4px solid #657e92;border-radius:8px;margin:12px 0;font-size:14px;color:#344e65}.evidence-stats-main{grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0}.source-panel{border:1px solid #dce6ee;border-radius:9px;padding:12px 14px;margin:14px 0 21px}.source-panel p{margin:3px 0 8px}.source-links{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px}.unit-note{font-size:13px;color:#405971}.marker-values-table{table-layout:fixed;font-size:14px;margin:8px 0 12px}.marker-values-table th:first-child{width:28%}.marker-values-table th:nth-child(2){width:24%}.marker-values-table th:nth-child(3){width:25%}.marker-values-table th:nth-child(4){width:23%}.marker-values-table th,.marker-values-table td{padding:12px 9px}.marker-values-table td:first-child i{font-size:17px}.marker-value{color:#184c78;font-size:22px;line-height:1.2;display:block;white-space:nowrap}.marker-desc{font-size:12px;line-height:1.45;color:#405971}.guidance-context{font-size:14px;color:#405971}.action-card{border:1px solid #d7e4ee;border-radius:9px;padding:12px 14px;margin:9px 0}.action-card h5{margin:0 0 4px;font-size:15px;color:#17314c}.action-card p{font-size:14px;margin:0 0 6px}.action-card a,.local-resource a{font-size:13px}.local-resource{background:#edf5fc;border:1px solid #c9dcec;border-radius:9px;padding:13px 14px;margin:12px 0}.local-resource p{font-size:14px;margin:4px 0 7px}.role-content h4{font-size:17px}.roles button{min-height:48px}
+@media(max-width:440px){.evidence-stats-main{gap:6px}.evidence-stat{padding:9px 7px}.evidence-stat strong{font-size:23px}.evidence-stat span{font-size:11px;line-height:1.3;display:block}.marker-values-table th,.marker-values-table td{padding:9px 4px}.marker-value{font-size:19px}.marker-desc{font-size:11px}.marker-values-table td:first-child i{font-size:15px}.county-name{font-size:20px}.section-title{font-size:19px!important}}
+
+.examples{display:flex;gap:5px 12px;flex-wrap:wrap;align-items:baseline;margin-top:10px;padding-top:10px;border-top:1px solid #e0eaf2}.examples .example-link{font-size:13px}.table-scroll{overflow-x:auto}.table-scroll table{min-width:520px}.table-scroll td,.table-scroll th{font-size:12px;padding:10px 6px}.table-scroll th:first-child{width:32%}.table-scroll th:nth-child(2),.table-scroll th:nth-child(3),.table-scroll th:nth-child(4),.table-scroll th:nth-child(5){width:17%}
+/* AGENT_STYLE_START */
+.search-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:25px 0 18px;align-items:stretch}.search-grid .search{margin:0;min-width:0}.agent-search input{letter-spacing:normal}.agent-search .controls button{flex-shrink:0}.agent-context{font-size:13px;font-weight:650;color:#195a98;margin:9px 0 0}.agent-answer{border-left:4px solid #1765b1;margin-top:-4px;margin-bottom:20px}.agent-answer h3{font-size:17px}.agent-answer ul{margin-bottom:0}.agent-answer a{overflow-wrap:anywhere}.reference-panel{border:1px solid #c9dcec;background:#f3f8fc;border-radius:11px;padding:15px;margin:12px 0 18px}.reference-panel h4{font-size:16px;margin:0 0 4px}.reference-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.reference-kpis strong{display:block;color:#1765b1;font-size:25px;line-height:1.15}.reference-kpis span{display:block;font-size:13px;color:#536b83}.reference-panel .small{margin-bottom:8px}.reference-panel .small:last-child{margin-bottom:0}
+@media(max-width:740px){.search-grid{grid-template-columns:minmax(0,1fr)}}@media(max-width:440px){.reference-kpis{gap:6px}.reference-kpis strong{font-size:21px}.reference-kpis span{font-size:12px}}
+/* AGENT_STYLE_END */
+.marker-table-scroll{overflow-x:auto}.marker-table-scroll .marker-values-table{min-width:540px}.evidence-label{color:#a61b1b;font-size:14px;line-height:1.35;display:block}
+
+/* A simple, readable layout for residents and small screens. */
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#223249;background:#f7f8fa;line-height:1.6}
+header{background:#fff;border-bottom:2px solid #225b88}
+.brand{font-size:19px;font-weight:700;color:#223e59}
+.mark{background:#225b88;border-radius:6px}
+main{padding-top:32px}
+h1{font-size:clamp(26px,4.3vw,34px);letter-spacing:-.6px;line-height:1.2}
+main>p.muted{max-width:76ch;font-size:16px;color:#475b6d}
+.search,.card{border-radius:9px;border-color:#d6dfe7;box-shadow:none}
+.search{padding:20px}
+.search-grid{gap:16px;margin-top:23px}
+button,.button,input{border-radius:6px}
+.example-link{font-weight:500}
+.section-title{font-size:20px!important;letter-spacing:0}
+.reference-panel{border-radius:7px;background:#f0f5f9;border-color:#d7e2eb}
+.reference-kpis{padding-top:4px;padding-bottom:4px}
+.reference-kpis strong,.marker-value{font-variant-numeric:tabular-nums}
+.scope-alert{border-radius:5px;background:#f5f6f7}
+.marker-values-table th{font-size:13px;background:#f0f3f6}
+.marker-table tbody tr:nth-child(even){background:#fafbfc}
+.action-card{border-radius:6px;box-shadow:none}
+.finding,.benchmark,.source-panel{border-radius:6px}
+details>summary{font-weight:600}
+@media(max-width:440px){.search{padding:17px}main{padding-top:25px}}
+
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true">A</span>AquaGuard SI</div></header>
+<main>
+<h1>Antibiotic resistance in our waterways</h1>
+<p class="muted">Enter a ZIP code to explore regional water studies, see what the labs found and learn what you can do. AMR stands for antimicrobial resistance.</p>
+<div class="search-grid">
+<form id="zip-form" class="search" novalidate>
+<label for="zip">ZIP code</label>
+<div class="controls"><input id="zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="e.g. 54216" aria-describedby="field-note error" required><button type="submit">Find my area</button></div>
+<p id="field-note" class="field-note">Enter a five-digit U.S. ZIP code. Try any of the six communities below. Results come from past regional studies, not tests of your own water.</p>
+<div class="examples" aria-label="Supported community examples">
+<span class="small">Wisconsin:</span> <button class="example-link" id="example-zip" type="button">54216 Kewaunee</button> <button class="example-link" id="example-54201" type="button">54201 Algoma</button> <button class="example-link" id="example-54205" type="button">54205 Casco</button> <button class="example-link" id="example-54217" type="button">54217 Luxemburg</button>
+<span class="small">Ohio:</span> <button class="example-link" id="example-45176" type="button">45176 Williamsburg</button> <button class="example-link" id="example-45103" type="button">45103 Batavia</button></div>
+<p id="error" class="error" role="alert" hidden></p>
+</form>
+<!-- AGENT_SEARCH_START -->
+<form id="agent-form" class="search agent-search" novalidate>
+<label for="agent-query">SI search agent</label>
+<div class="controls"><input id="agent-query" type="search" maxlength="400" placeholder="e.g. What is qnrA?" aria-describedby="agent-context agent-description"><button type="submit">Ask SI</button></div>
+<p id="agent-context" class="agent-context">Choose a ZIP for regional answers</p>
+<p id="agent-description" class="field-note">Ask about a marker, our model or what you can do. The search uses TF-IDF to find answers in our saved sources. It works offline.</p>
+<div class="examples" aria-label="Example questions"><button class="example-link" id="agent-example-amr" type="button">What did the lab find?</button><button class="example-link" id="agent-example-lof" type="button">Median LOF score</button><button class="example-link" id="agent-example-action" type="button">What can I do?</button></div>
+</form>
+</div>
+<section id="agent-answer" class="card agent-answer" hidden aria-live="polite" aria-labelledby="agent-answer-title">
+<h3 id="agent-answer-title"></h3><p id="agent-answer-text"></p><ul id="agent-answer-sources" class="secondary"></ul>
+</section>
+<!-- AGENT_SEARCH_END -->
+<section class="results" id="results" hidden aria-live="polite">
+<h2 class="result-heading" id="result-heading"></h2>
+<article class="card" id="amr-evidence-card" aria-labelledby="amr-evidence-heading">
+<h3 id="amr-evidence-heading" class="section-title">Measured AMR marker values &amp; regional evidence</h3>
+<!-- AGENT_LOF_START -->
+<div id="lof-reference-wi" class="reference-panel" hidden>
+<h4>Water chemistry: what our model found</h4>
+<p class="small">Kewaunee River watershed, 2000 · Local Outlier Factor (LOF)</p>
+<div class="reference-kpis">
+<div><strong>1.205</strong><span>Median LOF score</span></div>
+<div><strong>1.258</strong><span>Model flag threshold</span></div>
+<div><strong>6/13</strong><span>Historical observations flagged</span></div>
+</div>
+<p class="small">We used temperature, pH and dissolved oxygen to calculate unitless LOF scores. A score above the threshold was flagged. The records are from 2000, not the 2016–2017 AMR study below, and do not measure AMR at this ZIP.</p>
+<a class="secondary" href="https://apps.dnr.wi.gov/water/wsSWIMSDocument.ashx?documentSeqNo=14419514#page=13" target="_blank" rel="noopener noreferrer">Wisconsin DNR source data ↗</a>
+</div>
+<div id="lof-reference-oh" class="reference-panel" hidden><h4>Water chemistry: model results</h4><p class="small"><strong>Median LOF score: Not available.</strong> We do not have a verified LOF score for this Ohio study region. The results below come from lab cultures, not machine learning.</p></div>
+<div id="lof-reference-unknown" class="reference-panel" hidden><h4>Water chemistry: model results</h4><p class="small"><strong>Median LOF score: Not available.</strong> We don’t have a verified regional LOF result or AMR lab study matched to this ZIP.</p></div>
+<!-- AGENT_LOF_END -->
+<div id="county-evidence" hidden>
+<h4 class="county-name">Kewaunee County, Wisconsin</h4>
+<p class="small">Surface water · 2016–2017 · Published 2018 · Laboratory qPCR</p>
+<div class="scope-alert"><strong>ZIP-specific status: Unknown.</strong> These samples came from rivers and streams in the county, not from your tap or well. The study cannot tell us whether AMR is present at your ZIP today.</div>
+<!-- KEWAUNEE_MARKERS_START -->
+<h3 class="section-title">Measured AMR marker values</h3>
+<p class="unit-note">The medians show marker copies per 1 million bacterial 16S rRNA gene copies (relative abundance). They describe past surface-water samples, not tap water today. Quantified means the lab could measure the amount.</p>
+<div class="marker-table-scroll"><table id="marker-values-table" class="marker-table marker-values-table" aria-label="Historical county AMR marker measurements">
+<thead><tr><th scope="col">Marker and significance</th><th scope="col">Measured median</th><th scope="col">ARG / AMR evidence</th><th scope="col">Lab results</th></tr></thead>
+<tbody><tr><td><i>qnrA</i><span class="marker-desc">Fluoroquinolone resistance</span></td><td><strong class="marker-value">151.5</strong><span class="marker-desc">Middle 50%: 62.3–550.2</span></td><td><strong class="evidence-label">ARG quantified</strong><span class="marker-desc">Historical lab evidence</span></td><td><strong>92/93</strong><span class="marker-desc">quantified</span><span class="marker-desc">1 below detection</span></td></tr><tr><td><i>sul1</i><span class="marker-desc">Sulfonamide resistance</span></td><td><strong class="marker-value">250</strong><span class="marker-desc">Middle 50%: 51.3–1,550</span></td><td><strong class="evidence-label">ARG quantified</strong><span class="marker-desc">Historical lab evidence</span></td><td><strong>83/93</strong><span class="marker-desc">quantified</span><span class="marker-desc">10 below detection</span></td></tr><tr><td><i>intI1</i><span class="marker-desc">Class 1 integron marker associated with gene mobility</span></td><td><strong class="marker-value">365</strong><span class="marker-desc">Middle 50%: 139–1,009</span></td><td><strong class="evidence-label">AMR-associated marker quantified</strong><span class="marker-desc">Historical lab evidence</span></td><td><strong>79/93</strong><span class="marker-desc">quantified</span><span class="marker-desc">14 below detection</span></td></tr><tr><td><i>erm(B)</i><span class="marker-desc">Macrolide resistance</span></td><td><strong class="marker-value">16.7</strong><span class="marker-desc">Middle 50%: 7.3–49.1</span></td><td><strong class="evidence-label">ARG quantified</strong><span class="marker-desc">Historical lab evidence</span></td><td><strong>78/93</strong><span class="marker-desc">quantified</span><span class="marker-desc">15 below detection</span></td></tr><tr><td><i>tet(W)</i><span class="marker-desc">Tetracycline resistance</span></td><td><strong class="marker-value">6.2</strong><span class="marker-desc">Middle 50%: 2.4–18.7</span></td><td><strong class="evidence-label">ARG quantified</strong><span class="marker-desc">Historical lab evidence</span></td><td><strong>78/93</strong><span class="marker-desc">quantified</span><span class="marker-desc">15 below detection</span></td></tr></tbody></table></div>
+<p class="small"><strong>ML-based ARG / AMR presence prediction: Not validated.</strong> The evidence column reflects historical laboratory measurements, not LOF predictions. Red means the marker was quantified in the study, not that your water is unsafe.</p>
+<p class="small">The middle 50% shows where half of the quantified results fell, not a recommended safe range. A reading below detection does not prove the marker was absent. Two scheduled site-date records were not measured. <i>intI1</i> is an AMR-associated gene-mobility marker, not an antibiotic resistance gene.</p>
+<div class="finding"><p><strong>What did the researchers find?</strong> The qnrA, sul1 and intI1 group in surface water was about 10–100 times as abundant as the erm(B) and tet(W) group (p &lt; 0.01). This compares groups in the study, not an individual gene concentration, a safety threshold, or a ZIP-specific anomaly.</p></div>
+<details><summary>How we calculated the measured values</summary><p>We matched site names from supplementary Table S3 to counties in Table S1, retained the 19 sites labeled Kewaunee County and used their five sampling events. There were 95 scheduled site-date rows and 93 sampled records. Although one Table S3 header mentions log values, its caption defines these entries as ratios and the positive scientific-notation values agree with the paper’s discussion of relative abundance. We multiplied each reported ratio by one million, then calculated the median and 25th–75th percentiles only from quantified values. Counts differ by marker. Below-detection readings can bias quantified-only summaries upward.</p><p class="small"><a href="https://academic.oup.com/femsec/article/94/9/fiy131/5053804#supplementary-data" target="_blank" rel="noopener noreferrer">Original supplementary data (Tables S1 and S3) ↗</a></p></details>
+<!-- KEWAUNEE_MARKERS_END -->
+<details><summary>Study sources</summary><div class="source-panel"><strong>Source: Beattie et al. (2018)</strong><p class="small">EPA-listed research publication and supplementary Tables S1/S3.</p><div class="source-links"><a href="https://catalog.data.gov/dataset/args-in-kewaunee-county-riverbed-sediment-and-surface-water-data-from-beattie-et-al-2018" target="_blank" rel="noopener noreferrer">EPA dataset ↗</a><a href="https://doi.org/10.1093/femsec/fiy131" target="_blank" rel="noopener noreferrer">Research paper ↗</a><a href="https://academic.oup.com/femsec/article/94/9/fiy131/5053804#supplementary-data" target="_blank" rel="noopener noreferrer">Original data ↗</a></div></div></details>
+<div class="benchmark"><p><strong>Recommended AMR marker limits:</strong> EPA's <a href="https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations" target="_blank" rel="noopener noreferrer">primary drinking-water standards</a> do not list a maximum contaminant level for these individual markers. No safe or unsafe marker range is assigned.</p><p><strong>Local AMR anomaly:</strong> Not assessed. No ZIP-specific measurements or validated local baseline are available in AquaGuard.</p></div>
+<details><summary>Full study scope and ZIP association</summary><p>Beattie et al. (2018) reported 20 primary sampling locations, five sampling events, 101 surface-water and 93 sediment samples in the full study. The table above uses only county-labeled surface-water samples. The selected ZIP connects to a municipality listed in the <a id="kewaunee-geography" href="https://www.kewauneeco.org/community/page/cities/" target="_blank" rel="noopener noreferrer">official county community directory</a>. ZIP boundaries may cross counties and do not define the study area. Environmental gene measurements do not establish viable resistant infections or clinical treatment needs.</p></details>
+</div>
+<!-- EASTFORK_EVIDENCE_START -->
+<div id="eastfork-evidence" hidden>
+<h4 class="county-name">East Fork Little Miami River watershed, Ohio</h4>
+<p class="small">Surface water · July 2022–May 2023 · EPA dataset released 2025 · Laboratory culture</p>
+<div class="scope-alert"><strong>ZIP-specific status: Unknown.</strong> This community is linked to the watershed. These are study-wide measurements, not measurements of that ZIP or its drinking-water supply. The watershed crosses county lines.</div>
+<h3 class="section-title">Measured resistant bacteria</h3>
+<p class="unit-note"><strong>Unit:</strong> colony-forming units per 100 mL (CFU/100 mL). These are culture results, not antibiotic resistance gene (ARG) abundance. Values cannot be compared numerically with the Wisconsin gene-copy ratios.</p>
+<div class="table-scroll"><table id="eastfork-culture-table" class="marker-table" aria-label="Watershed aggregate culture measurements"><thead><tr><th>Culture outcome</th><th>Nonzero / numeric</th><th>Recorded zero</th><th>Missing</th><th>Median CFU/100 mL</th></tr></thead><tbody><tr><td><strong>ESBL E. coli</strong></td><td>185/502</td><td>317</td><td>8</td><td>0</td></tr><tr><td><strong>Vancomycin-resistant Enterococcus</strong></td><td>47/181</td><td>134</td><td>329</td><td>0</td></tr></tbody></table></div>
+<p class="small">A nonzero result means the lab reported a count above zero. Zero does not prove absence. Missing results were left out, not counted as zero. The median includes reported zeros. These numbers describe the study samples only.</p>
+<details><summary>Study sources</summary><div class="source-panel"><strong>Source: EPA East Fork Watershed Study</strong><p class="small">Laboratory culture results from the E. coli / Enterococcus master workbook. The water samples were collected in 2022–23 and the workbook was released in 2025.</p><div class="source-links"><a href="https://catalog.data.gov/dataset/sampling-and-analysis-of-antimicrobial-resistant-bacteria-in-surface-water-samples-collect" target="_blank" rel="noopener noreferrer">EPA data catalog ↗</a><a href="https://doi.org/10.23719/d-1g1w" target="_blank" rel="noopener noreferrer">Dataset DOI ↗</a><a href="https://epa.ohio.gov/divisions-and-offices/surface-water/reports-data/little-miami-river-watershed" target="_blank" rel="noopener noreferrer">Watershed information ↗</a><a id="eastfork-geography" href="https://waterdata.usgs.gov/monitoring-location/USGS-03246500" target="_blank" rel="noopener noreferrer">Community association ↗</a></div></div></details>
+<div class="benchmark"><p><strong>Local AMR anomaly:</strong> Not assessed. These environmental culture results do not establish a ZIP-specific risk rating or drinking-water safety status.</p></div>
+<details><summary>How we calculated these values</summary><p>We screened the 573 rows of the E.coli Entero master worksheet and retained 510 records after excluding field duplicates and wastewater effluent (63 distinct excluded rows). The published source workbook reports separate culture outcomes. Numeric nonnegative values were summarized separately, and missing measurements were retained as missing. Only broad watershed-level aggregate counts are displayed. This is not a clinical or drinking-water test.</p></details>
+</div>
+<!-- EASTFORK_EVIDENCE_END -->
+<div id="no-county-evidence">
+<span class="state">No verified local data</span>
+<p>We haven’t found a verified AMR study for this ZIP code in our current dataset. That does not mean AMR is absent.</p>
+<p>You can still use the advice below and check with your water utility or health department for current information.</p>
+<a class="secondary" href="https://www.epa.gov/sciencematters/geospatial-patterns-antimicrobial-resistance-genes-epa-national-rivers-and-streams" target="_blank" rel="noopener noreferrer">EPA national AMR research ↗</a>
+</div>
+</article>
+<article class="card" id="prevention-card">
+<h3 class="section-title">What you can do</h3>
+<p id="guidance-evidence-context" class="guidance-context">Choose the group that best describes you.</p>
+<div class="roles" role="group" aria-label="Choose who you are">
+<button type="button" id="role-resident" aria-pressed="true" aria-controls="guidance-resident">Rural residents</button>
+<button type="button" id="role-farmer" aria-pressed="false" aria-controls="guidance-farmer">Farmers</button>
+<button type="button" id="role-healthcare" aria-pressed="false" aria-controls="guidance-healthcare">Healthcare professionals</button>
+</div>
+<div id="guidance-resident" class="role-content">
+<h4>Protect your household</h4>
+<div class="action-card"><h5>Test private well water annually</h5><p>Ask a state-certified laboratory for total coliform bacteria, nitrate, total dissolved solids and pH tests. Ask your health department if other tests are appropriate locally.</p><a href="https://www.cdc.gov/drinking-water/safety/guidelines-for-testing-well-water.html" target="_blank" rel="noopener noreferrer">CDC well-testing guidance ↗</a> · <a href="https://www.epa.gov/dwlabcert/contact-information-certification-programs-and-certified-laboratories-drinking-water" target="_blank" rel="noopener noreferrer">Find a certified laboratory ↗</a></div>
+<div class="action-card"><h5>Act if flooding or contamination is suspected</h5><p>Do not drink suspected contaminated well water; use bottled water or another known safe supply and ask the health department about testing and next steps. Follow current official water advisories.</p><a href="https://www.cdc.gov/drinking-water/safety/guidelines-for-treating-well-water.html" target="_blank" rel="noopener noreferrer">CDC well-water safety ↗</a></div>
+<div class="action-card"><h5>Prevent infections and use antibiotics responsibly</h5><p>Wash hands with soap after animal contact and before food preparation. Take antibiotics only as prescribed; do not share or save them for another illness.</p><a href="https://www.cdc.gov/antibiotic-use/about/index.html" target="_blank" rel="noopener noreferrer">CDC antibiotic-use guidance ↗</a></div>
+<div id="local-resident-resource" class="local-resource" hidden><strong>Kewaunee County resources</strong><p>Ask the county public health department about well testing and results, or use Wisconsin DNR's certified laboratory information.</p><a href="https://www.kewauneeco.org/departments/public-health/environmental-health/well-water-testing/" target="_blank" rel="noopener noreferrer">County well water testing ↗</a> · <a href="https://dnr.wisconsin.gov/topic/labCert/privateWellTesting" target="_blank" rel="noopener noreferrer">Wisconsin certified labs ↗</a></div>
+<div id="ohio-resident-resource" class="local-resource" hidden><strong>Clermont County resources</strong><p>Ask public health about private water-system inspection and testing; verify that your address is within the county service area.</p><a href="https://clermonthealthohio.gov/services/permits_and_inspections/private_water_systems.php" target="_blank" rel="noopener noreferrer">Private water systems ↗</a></div>
+</div>
+<div id="guidance-farmer" class="role-content" hidden>
+<h4>Protect your farm and nearby waterways</h4>
+<div class="action-card"><h5>Use animal antibiotics responsibly</h5><p>Work with your veterinarian, use medications exactly as prescribed and review disease-prevention practices to reduce unnecessary antimicrobial use.</p><a href="https://www.cdc.gov/antimicrobial-resistance/prevention/animals.html" target="_blank" rel="noopener noreferrer">CDC livestock and poultry guidance ↗</a></div>
+<div class="action-card"><h5>Reduce manure and nutrient runoff</h5><p>Review nutrient management, appropriate manure storage, application timing and vegetated buffers with a conservation specialist. These practices reduce pathways for pollution to reach nearby streams.</p><a href="https://www.epa.gov/nps/nonpoint-source-agriculture" target="_blank" rel="noopener noreferrer">EPA agricultural runoff guidance ↗</a></div>
+<div class="action-card"><h5>Keep animals healthy and prevent infection</h5><p>Provide animals with a safe water supply, use veterinarian-recommended vaccination, separate sick animals, and maintain equipment cleaning and handwashing for workers.</p><a href="https://www.cdc.gov/antimicrobial-resistance/prevention/animals.html" target="_blank" rel="noopener noreferrer">CDC farm prevention practices ↗</a></div>
+<div id="local-farmer-resource" class="local-resource" hidden><strong>Kewaunee County resources</strong><p>Contact county Land &amp; Water Conservation about practices that protect local streams and groundwater.</p><a href="https://www.kewauneeco.org/departments/land-water-conservation/general-information/services/" target="_blank" rel="noopener noreferrer">County conservation services ↗</a> · <a href="https://www.kewauneeco.org/departments/land-water-conservation/groundwater-well-testing/" target="_blank" rel="noopener noreferrer">Groundwater and well information ↗</a></div>
+<div id="ohio-farmer-resource" class="local-resource" hidden><strong>Clermont County resources</strong><p>Consult the soil and water conservation district about a voluntary conservation farm plan and local runoff management.</p><a href="https://clermontswcd.org/conservation-farm-plans" target="_blank" rel="noopener noreferrer">Conservation farm plans ↗</a></div>
+</div>
+<div id="guidance-healthcare" class="role-content" hidden>
+<h4>Support patient and community safety</h4>
+<div class="action-card"><h5>Promote antibiotic stewardship</h5><p>Use current clinical guidelines and appropriate patient diagnostics, cultures and susceptibility information when indicated. Use local clinical antibiograms; do not infer choice of medication from environmental ARG values.</p><a href="https://www.cdc.gov/antibiotic-use/hcp/core-elements/" target="_blank" rel="noopener noreferrer">CDC stewardship core elements ↗</a></div>
+<div class="action-card"><h5>Prevent healthcare-associated infections</h5><p>Follow facility infection-control procedures and hand hygiene. Review local susceptibility patterns and coordinate with infection prevention and stewardship teams.</p><a href="https://www.cdc.gov/infection-control/hcp/mdro-management/summary-recommendations.html" target="_blank" rel="noopener noreferrer">CDC MDRO recommendations ↗</a></div>
+<div class="action-card"><h5>Help patients reach public health resources</h5><p>Discuss potential water exposures when clinically relevant; refer private-well concerns to public health. Follow applicable reporting procedures for reportable or unusual resistant infections.</p><a href="https://www.cdc.gov/antimicrobial-resistance/prevention/index.html" target="_blank" rel="noopener noreferrer">CDC AMR prevention ↗</a></div>
+<div id="local-healthcare-resource" class="local-resource" hidden><strong>Kewaunee County resources</strong><p>Coordinate community water concerns through county environmental health. Historical ARG observations are not patient-level evidence.</p><a href="https://www.kewauneeco.org/departments/public-health/environmental-health/" target="_blank" rel="noopener noreferrer">County environmental health ↗</a></div>
+<div id="ohio-healthcare-resource" class="local-resource" hidden><strong>Clermont County resources</strong><p>Use county public health guidance for reportable infections or potential water exposure concerns; verify the applicable jurisdiction.</p><a href="https://www.clermonthealthohio.gov/services/community_health/communicable_disease.php" target="_blank" rel="noopener noreferrer">Communicable disease reporting ↗</a></div>
+</div>
+<p class="role-notice"><strong>General prevention guidance:</strong> We drew these suggestions from CDC and EPA resources. They are not a personal risk assessment. Environmental AMR research cannot determine patient treatment or confirm whether drinking water is safe.</p>
+</article>
+<!-- LOCAL_CHEMISTRY_START -->
+<article class="card" id="environmental-validation" aria-labelledby="ai-validation-heading">
+<h3 id="ai-validation-heading">Local environmental measurements</h3>
+<span class="state">ZIP-specific result: Not assessed</span>
+<p class="small"><strong>Dual-model approach:</strong> Six-variable chemistry when verified laboratory data are complete; three-variable field analysis when temperature, field pH and oxygen are complete. When both are available, keep both results separate.</p>
+<div id="kewaunee-local-coverage" hidden>
+<p><strong>54216 · Kewaunee area:</strong> We checked the three EPA NRSA site-information files used in the research and found no records explicitly labeled Kewaunee County. A ZIP-specific chemistry score cannot be calculated from these records.</p>
+<div id="historical-watershed-pilot">
+<p><strong>Historical watershed model pilot · 2000</strong></p>
+<p class="small">Model used: Three-variable LOF (the complete six-variable chemistry record was not available).</p>
+<div class="finding"><strong class="metric">6 of 13</strong><p>Measured river records flagged as unusual by the frozen three-variable LOF model. These records are from the Kewaunee River watershed, not necessarily ZIP 54216.</p></div>
+<p class="small">Actual temperature, field pH and dissolved oxygen; 17 dated records reviewed, 4 excluded. The model cutoff was established before this pilot. The flags are not evidence of AMR or unsafe water.</p>
+<details><summary>See measured values and LOF results</summary>
+<div style="overflow-x:auto"><table class="ai-table" id="watershed-pilot-table" aria-label="Historical watershed measured values and model flags">
+<caption>Sampling records from 2000 · Actual values, not simulated</caption>
+<thead><tr><th scope="col">Waterbody / date</th><th scope="col">Temp (°C)</th><th scope="col">Field pH</th><th scope="col">DO (mg/L)</th><th scope="col">LOF score</th><th scope="col">Result</th></tr></thead>
+<tbody><tr><th scope="row">Kewaunee River<span class="ai-cohort-count">2000-05-23</span></th><td>14.6</td><td>8.13</td><td>6.89</td><td>1.203</td><td>Not flagged</td></tr>
+<tr><th scope="row">Kewaunee River<span class="ai-cohort-count">2000-06-28</span></th><td>16.8</td><td>7.90</td><td>4.38</td><td>1.205</td><td>Not flagged</td></tr>
+<tr><th scope="row">Kewaunee River<span class="ai-cohort-count">2000-07-11</span></th><td>19.7</td><td>7.92</td><td>6.04</td><td>1.079</td><td>Not flagged</td></tr>
+<tr><th scope="row">Kewaunee River<span class="ai-cohort-count">2000-07-18</span></th><td>18.2</td><td>8.00</td><td>4.36</td><td>1.447</td><td>Flagged</td></tr>
+<tr><th scope="row">Kewaunee River<span class="ai-cohort-count">2000-08-01</span></th><td>19.8</td><td>7.91</td><td>4.68</td><td>1.387</td><td>Flagged</td></tr>
+<tr><th scope="row">Scarboro Creek<span class="ai-cohort-count">2000-05-23</span></th><td>15.4</td><td>8.50</td><td>11.10</td><td>1.366</td><td>Flagged</td></tr>
+<tr><th scope="row">Scarboro Creek<span class="ai-cohort-count">2000-05-31</span></th><td>15.7</td><td>8.56</td><td>11.40</td><td>1.452</td><td>Flagged</td></tr>
+<tr><th scope="row">Scarboro Creek<span class="ai-cohort-count">2000-06-28</span></th><td>16.1</td><td>7.99</td><td>9.27</td><td>1.033</td><td>Not flagged</td></tr>
+<tr><th scope="row">Scarboro Creek<span class="ai-cohort-count">2000-08-01</span></th><td>20.3</td><td>8.12</td><td>8.88</td><td>1.108</td><td>Not flagged</td></tr>
+<tr><th scope="row">Casco Creek<span class="ai-cohort-count">2000-05-23</span></th><td>16.6</td><td>8.68</td><td>10.40</td><td>1.317</td><td>Flagged</td></tr>
+<tr><th scope="row">Casco Creek<span class="ai-cohort-count">2000-05-31</span></th><td>15.6</td><td>8.77</td><td>10.10</td><td>1.355</td><td>Flagged</td></tr>
+<tr><th scope="row">Casco Creek<span class="ai-cohort-count">2000-06-28</span></th><td>15.7</td><td>8.31</td><td>9.22</td><td>1.096</td><td>Not flagged</td></tr>
+<tr><th scope="row">Casco Creek<span class="ai-cohort-count">2000-08-01</span></th><td>20.5</td><td>8.45</td><td>8.80</td><td>1.155</td><td>Not flagged</td></tr></tbody></table></div>
+<p class="small">LOF scores above 1.257878 are flagged (full-precision threshold used). LOF evaluates the joint pattern; no individual marker or health threshold is assigned. Not flagged does not establish safe water. Three missing pH readings and one inconsistent oxygen-saturation record were excluded. These 13 convenience-selected historical observations at three waterbodies are not representative of today’s conditions, and nearby records are not independent samples of the ZIP. No labeled anomaly outcomes are available.</p>
+<p class="small">Source: <a href="https://apps.dnr.wi.gov/water/wsSWIMSDocument.ashx?documentSeqNo=14419514#page=9" target="_blank" rel="noopener noreferrer">Wisconsin DNR Kewaunee River Baseline Monitoring Report</a>, Tables 4, 10 and 16. Manually transcribed from published tables. The six-variable chemistry model remains unscored locally because all six compatible measurements from one event were not verified.</p>
+</details></div>
+<details><summary>See the EPA NRSA local data coverage check</summary>
+<table class="ai-table" id="kewaunee-coverage-table" aria-label="Wisconsin site information records identified in Kewaunee County">
+<caption>Actual NRSA site-information records</caption>
+<thead><tr><th scope="col">Survey cycle</th><th scope="col">Wisconsin</th><th scope="col">Kewaunee County</th></tr></thead>
+<tbody><tr><th scope="row">2013–2014</th><td>74</td><td>0</td></tr>
+<tr><th scope="row">2018–2019</th><td>93</td><td>0</td></tr>
+<tr><th scope="row">2023–2024</th><td>97</td><td>0</td></tr></tbody>
+</table>
+<p class="small">No ZIP field was present; 14 older Wisconsin records lacked both county identifiers. County boundaries are not ZIP boundaries. This is an audit of the three files, not a conclusion that 54216 has no monitoring data.</p>
+<p class="small">Sources: <a href="https://www.epa.gov/national-aquatic-resource-surveys/data-national-aquatic-resource-surveys" target="_blank" rel="noopener noreferrer">EPA NRSA data files</a> · <a href="https://www.kewauneeco.org/government/page/county-directory/" target="_blank" rel="noopener noreferrer">County directory</a>.</p>
+</details>
+<p class="small"><strong>Additional local data sources:</strong> <a href="https://waterqualitydata.us/beta/" target="_blank" rel="noopener noreferrer">Water Quality Portal</a> and <a href="https://dnr.wisconsin.gov/topic/SurfaceWater/SWIMS" target="_blank" rel="noopener noreferrer">Wisconsin DNR monitoring</a>. Current, ZIP-linked measurements still need to be obtained and verified before any current ZIP-specific scoring.</p>
+</div>
+<div id="general-local-coverage">
+<p>No verified local chemistry record has been scored for this ZIP.</p>
+</div>
+<p class="scope">No current or ZIP-specific environmental anomaly score is available. This is not a finding of safe or unsafe water.</p>
+</article>
+<!-- LOCAL_CHEMISTRY_END -->
+<article class="card">
+<h3>Local water information</h3>
+<p id="lookup-status" role="status" class="muted">Checking EPA public water-system information…</p>
+<ul id="systems" hidden></ul>
+<p id="system-note" class="small" hidden>These are public systems returned for the requested ZIP. They may not serve your specific property, and this is not a water-safety or AMR assessment.</p>
+<a class="button" href="https://mywaterway.epa.gov/community" target="_blank" rel="noopener noreferrer">Search official EPA water data ↗</a>
+<p class="small" style="margin-top:10px">Use ZIP <strong id="epa-zip"></strong> on EPA's site to explore water-quality information.</p>
+</article>
+
+<p class="footer-note">A student research prototype. Not a drinking-water safety test or medical tool.</p>
+</section>
+<details><summary>About AquaGuard's research</summary><p>We built AquaGuard to make published AMR research easier to understand. Our machine learning model finds unusual water-chemistry patterns. The search assistant helps you find the relevant lab results and source links. Neither can tell whether AMR is present in your water today or whether it is safe to drink.</p><p><a href="https://www.epa.gov/national-aquatic-resource-surveys/nrsa" target="_blank" rel="noopener noreferrer">EPA National Rivers and Streams Assessment</a> · <a href="https://www.cdc.gov/antimicrobial-resistance/about/index.html" target="_blank" rel="noopener noreferrer">CDC AMR overview</a></p></details>
+<!-- MODEL_VALIDATION_START -->
+<details class="card model-performance" id="ai-model-performance">
+<summary id="ai-performance-heading">SI model performance</summary>
+<p class="small">National research validation · Independent of your ZIP code</p>
+<p>Our SI identifies unusual environmental water chemistry patterns. It has not been trained to detect AMR directly. These results come from historical EPA datasets and simulated changes, not from a local water sample.</p>
+<div class="finding ai-highlight">
+<strong class="metric" id="ai-headline">84.7%</strong>
+<p>Median share of larger <strong>simulated</strong> water-chemistry changes flagged by Local Outlier Factor (LOF) in each of two later EPA survey cycles.</p>
+<p class="small">10 training splits per model setting. Not an AMR result or water-safety rating.</p>
+</div>
+<div id="paired-model-comparison" aria-labelledby="paired-heading">
+<h3 id="paired-heading">Head-to-head LOF comparison</h3>
+<p><strong>664 matched EPA river/stream locations (2018–2019).</strong> Both frozen models scored the same site, collection date and first visit. Sites recorded as revisits from 2013–2014 were excluded.</p>
+<table class="ai-table" id="paired-original-table">
+<caption>Original measured visits (no anomaly labels)</caption>
+<thead><tr><th scope="col">Result</th><th scope="col">Visits</th></tr></thead>
+<tbody><tr><th scope="row">Three-variable only flagged</th><td>86</td></tr><tr><th scope="row">Six-variable only flagged</th><td>56</td></tr><tr><th scope="row">Both flagged</th><td>32</td></tr><tr><th scope="row">Neither flagged</th><td>490</td></tr></tbody></table>
+<p class="small">The flag rates are 118/664 (17.8%) for the three-variable model and 88/664 (13.3%) for the six-variable model. These are not false-positive rates.</p>
+<details><summary>Controlled pH-change comparison</summary>
+<p>We added the same signed hypothetical pH change to field pH and laboratory pH, retaining separate measurement methods. Both scores were calculated on the same modified visits. Only copies of visits originally unflagged by both models count in these tables (two correlated copies per parent).</p>
+<table class="ai-table" id="paired-production-table"><caption>Frozen production models: simulated changes flagged</caption><thead><tr><th scope="col">Simulated shift</th><th scope="col">3-variable</th><th scope="col">6-variable</th></tr></thead><tbody><tr><th scope="row">±0.5 pH units</th><td>146/980 (14.9%)</td><td>153/980 (15.6%)</td></tr>
+<tr><th scope="row">±1 pH units</th><td>365/980 (37.2%)</td><td>497/980 (50.7%)</td></tr>
+<tr><th scope="row">±2 pH units</th><td>672/980 (68.6%)</td><td>965/980 (98.5%)</td></tr></tbody></table>
+<table class="ai-table" id="paired-control-table"><caption>Research-only models: same 1,134 training and 487 calibration locations</caption><thead><tr><th scope="col">Simulated shift</th><th scope="col">3-variable</th><th scope="col">6-variable</th></tr></thead><tbody><tr><th scope="row">±0.5 pH units</th><td>101/1,070 (9.4%)</td><td>211/1,070 (19.7%)</td></tr>
+<tr><th scope="row">±1 pH units</th><td>357/1,070 (33.4%)</td><td>615/1,070 (57.5%)</td></tr>
+<tr><th scope="row">±2 pH units</th><td>634/1,070 (59.3%)</td><td>1,063/1,070 (99.3%)</td></tr></tbody></table>
+<table class="ai-table" id="paired-stability-table"><caption>Matched training: median across 10 source splits</caption><thead><tr><th scope="col">Simulated shift</th><th scope="col">3-variable</th><th scope="col">6-variable</th><th scope="col">6-variable higher</th></tr></thead><tbody><tr><th scope="row">±0.5 pH units</th><td>9.5%</td><td>15.2%</td><td>10/10</td></tr>
+<tr><th scope="row">±1 pH units</th><td>34.1%</td><td>50.7%</td><td>10/10</td></tr>
+<tr><th scope="row">±2 pH units</th><td>60.7%</td><td>98.6%</td><td>10/10</td></tr></tbody></table>
+<p class="small">Common initially unflagged copies vary from 1,066–1,138 across source splits. All splits reuse the same test locations; these are descriptive comparisons, not independent replications.</p>
+<p class="small">The six-variable model flagged more simulated pH changes under these conditions, even with matched training. This is not real-world accuracy or evidence of general superiority: the models use different measurements, the test survey was used in prior research, pH is the only shared variable, and true anomaly labels are absent.</p>
+</details>
+<p><strong>Decision:</strong> Keep both models. Use six-variable chemistry when compatible laboratory measurements are available; use the field model when its three measurements are available. When both are available, report separate scores, never a combined AMR risk.</p>
+<p class="small">Source: EPA NRSA 2013–2014 and 2018–2019 archived data and metadata. <a href="https://www.epa.gov/national-aquatic-resource-surveys/data-national-aquatic-resource-surveys" target="_blank" rel="noopener noreferrer">EPA data portal</a>. This matched national research is not local ZIP data.</p>
+</div>
+<details id="amr-association-research">
+<summary>Does the LOF score correlate with lab-measured AMR?</summary>
+<p><strong>No statistically significant association found.</strong> Our three-variable LOF was evaluated against measured resistance outcomes in two separate EPA surface-water studies. This is not an AMR prediction or drinking-water safety test.</p>
+<p><strong>Proctor Creek, Georgia:</strong> 287 original samples, 12 locations, 25 sampling dates. The frozen LOF did not train on this study. Missing and below-quantification results were excluded separately for each ARG.</p>
+<table class="ai-table" id="amr-correlation-table"><caption>Proctor Creek laboratory ARG concentrations</caption><thead><tr><th scope="col">Gene</th><th scope="col">n</th><th scope="col">Adjusted rank correlation</th><th scope="col">p</th><th scope="col">BH q</th></tr></thead><tbody><tr><th scope="row">sul1</th><td>281</td><td>+0.109</td><td>0.381</td><td>0.773</td></tr>
+<tr><th scope="row">sul2</th><td>274</td><td>+0.031</td><td>0.807</td><td>0.807</td></tr>
+<tr><th scope="row">tetM</th><td>251</td><td>+0.082</td><td>0.356</td><td>0.773</td></tr>
+<tr><th scope="row">tetW</th><td>226</td><td>+0.064</td><td>0.460</td><td>0.773</td></tr>
+<tr><th scope="row">ampC</th><td>155</td><td>+0.061</td><td>0.543</td><td>0.773</td></tr>
+<tr><th scope="row">blaSHV</th><td>131</td><td>+0.067</td><td>0.644</td><td>0.773</td></tr></tbody></table>
+<p class="small">Primary sul1 result: approximate 95% interval [-0.153, 0.370]. Quantified-only median concentration was 989 copies/mL among 19 flagged samples and 1,833 among 262 unflagged samples (descriptive, not a test of median difference). The normalized sul1/16S sensitivity also was not significant.</p>
+<p><strong>East Fork, Ohio:</strong> 437 paired surface-water samples from 35 locations; separate three-variable model fitted without East Fork data. Different outcome (culture percentage), not direct replication of sul1.</p>
+<table class="ai-table" id="amr-culture-correlation-table"><caption>East Fork culture outcome</caption><thead><tr><th scope="col">Outcome</th><th scope="col">n</th><th scope="col">Adjusted rank correlation</th><th scope="col">p</th><th scope="col">BH q</th></tr></thead><tbody><tr><th scope="row">culture-reported ESBL E. coli fraction</th><td>437</td><td>-0.003</td><td>0.969</td><td>—</td></tr></tbody></table>
+<p class="small">Ranks adjusted for sampling site and date; two-way cluster-adjusted approximate p-values; six gene p-values corrected using BH. Retrospective, limited sites and missing/censored gene measurements; absence of significance does not prove no relationship. The national ARG/chemistry releases had no verified matched UID, so the six-variable LOF association was not tested.</p>
+<p class="small">Sources: <a href="https://catalog.data.gov/dataset/arg-summarized-data2" target="_blank" rel="noopener noreferrer">EPA Proctor Creek</a> · <a href="https://catalog.data.gov/dataset/sampling-and-analysis-of-antimicrobial-resistant-bacteria-in-surface-water-samples-collect" target="_blank" rel="noopener noreferrer">EPA East Fork</a>. Studies are not measurements in the entered ZIP.</p>
+</details>
+<details id="supervised-arg-research">
+<summary>Can supervised SI estimate laboratory ARG abundance?</summary>
+<p><strong>Exploratory results, not a ZIP-level AMR predictor.</strong> A separate supervised regression experiment used historical Proctor Creek surface-water samples, not the unsupervised LOF training data. We used laboratory-measured sul1 qPCR concentration (log10 gene copies/mL) as the target.</p>
+<p>281 quantified samples of 287 original records, 12 sites and 25 dates; 6 below quantification excluded. Models compared temperature, pH and dissolved oxygen; those plus conductivity and turbidity; and those five plus conventional total <i>E. coli</i> MPN/100 mL measured separately in the laboratory. Total <i>E. coli</i> is not resistant <i>E. coli</i>.</p>
+<p><strong>Primary Ridge regression:</strong> 0.687 log10 MAE vs 0.743 for the median baseline (7.6% lower error); R² -0.028. All water-only models underperformed the median. Adding total <i>E. coli</i> reduced the Ridge error by 0.149 log10 units (approximate 95% interval +0.049 to +0.260). The primary reduction versus median has an approximate 95% interval -0.073 to +0.178, including zero. Negative R² indicates poor explanatory performance compared with the pooled evaluation mean.</p>
+<table class="ai-table" id="arg-supervised-crossed"><caption>Held-out site and date comparison (281 observations, 20 folds)</caption><thead><tr><th scope="col">Features / model</th><th scope="col">MAE (log10)</th><th scope="col">R²</th><th scope="col">MAE improvement</th></tr></thead><tbody><tr><th scope="row">Training median</th><td>0.743</td><td>-0.159</td><td>+0.0%</td></tr>
+<tr><th scope="row">3 field / Ridge</th><td>0.852</td><td>-0.502</td><td>-14.6%</td></tr>
+<tr><th scope="row">3 field / Random Forest</th><td>0.853</td><td>-0.465</td><td>-14.8%</td></tr>
+<tr><th scope="row">3 field / HistGradientBoosting</th><td>0.871</td><td>-0.514</td><td>-17.3%</td></tr>
+<tr><th scope="row">5 water / Ridge</th><td>0.836</td><td>-0.550</td><td>-12.5%</td></tr>
+<tr><th scope="row">5 water / Random Forest</th><td>0.771</td><td>-0.304</td><td>-3.7%</td></tr>
+<tr><th scope="row">5 water / HistGradientBoosting</th><td>0.777</td><td>-0.330</td><td>-4.6%</td></tr>
+<tr><th scope="row">5 water + E. coli / Ridge</th><td class="ai-leading">0.687</td><td class="ai-leading">-0.028</td><td class="ai-leading">+7.6%</td></tr>
+<tr><th scope="row">5 water + E. coli / Random Forest</th><td>0.697</td><td>-0.077</td><td>+6.2%</td></tr>
+<tr><th scope="row">5 water + E. coli / HistGradientBoosting</th><td>0.692</td><td>-0.059</td><td>+6.9%</td></tr>
+<tr><th scope="row">LOF only / Ridge</th><td>0.741</td><td>-0.159</td><td>+0.3%</td></tr></tbody></table>
+<p class="small">Positive improvement means lower error relative to the training median. The crossed retrospective split may train on later dates, but neither held-out site's records nor held-out date block enters fitting. The approximate two-way cluster bootstrap resamples site and date groups on fixed predictions, without refitting.</p>
+<table class="ai-table" id="arg-supervised-temporal"><caption>Later-date sensitivity (57 observations, 4 folds; unseen sites and later dates)</caption><thead><tr><th scope="col">Features / model</th><th scope="col">MAE (log10)</th><th scope="col">R²</th><th scope="col">MAE improvement</th></tr></thead><tbody><tr><th scope="row">Training median</th><td>0.670</td><td>-0.125</td><td>+0.0%</td></tr>
+<tr><th scope="row">3 field / Ridge</th><td>0.809</td><td>-0.710</td><td>-20.8%</td></tr>
+<tr><th scope="row">3 field / Random Forest</th><td>0.810</td><td>-0.611</td><td>-20.9%</td></tr>
+<tr><th scope="row">3 field / HistGradientBoosting</th><td>0.816</td><td>-0.667</td><td>-21.8%</td></tr>
+<tr><th scope="row">5 water / Ridge</th><td>0.743</td><td>-0.510</td><td>-10.9%</td></tr>
+<tr><th scope="row">5 water / Random Forest</th><td>0.730</td><td>-0.488</td><td>-9.0%</td></tr>
+<tr><th scope="row">5 water / HistGradientBoosting</th><td>0.760</td><td>-0.610</td><td>-13.4%</td></tr>
+<tr><th scope="row">5 water + E. coli / Ridge</th><td class="ai-leading">0.636</td><td class="ai-leading">-0.055</td><td class="ai-leading">+5.0%</td></tr>
+<tr><th scope="row">5 water + E. coli / Random Forest</th><td>0.661</td><td>-0.210</td><td>+1.3%</td></tr>
+<tr><th scope="row">5 water + E. coli / HistGradientBoosting</th><td>0.664</td><td>-0.229</td><td>+0.9%</td></tr>
+<tr><th scope="row">LOF only / Ridge</th><td>0.679</td><td>-0.150</td><td>-1.4%</td></tr></tbody></table>
+<p class="small">The primary model reduced error by 5.0% on the later-date sensitivity test, but this is still the same watershed, not independent external validation.</p>
+<table class="ai-table" id="arg-supervised-secondary"><caption>Exploratory secondary gene models (same fixed Ridge, held-out sites/dates)</caption><thead><tr><th scope="col">Gene</th><th scope="col">Quantified n</th><th scope="col">Median baseline MAE</th><th scope="col">Ridge MAE</th><th scope="col">R²</th></tr></thead><tbody><tr><th scope="row">sul2</th><td>274</td><td>0.862</td><td>0.814</td><td>-0.117</td></tr>
+<tr><th scope="row">tetM</th><td>251</td><td>0.777</td><td>0.646</td><td>+0.101</td></tr>
+<tr><th scope="row">tetW</th><td>226</td><td>0.958</td><td>0.718</td><td>+0.220</td></tr>
+<tr><th scope="row">ampC</th><td>155</td><td>0.586</td><td>0.735</td><td>-0.686</td></tr>
+<tr><th scope="row">blaSHV</th><td>131</td><td>0.547</td><td>0.747</td><td>-0.926</td></tr></tbody></table>
+<p id="arg-external-audit"><strong>Independent tetW / tetM compatibility audit:</strong> no eligible dataset for direct external regression evaluation was verified. NRSA provides 1,984 tetW concentration estimates but no verified ARG-to-chemistry visit linkage. The 2025 urban stormwater study has 124 matched sample/date records (31 stream, 93 outfall), but raw qPCR thresholds rather than reviewed concentration labels and a conductivity-definition discrepancy. Kewaunee has 78 quantified county surface-water tetW records with relative rather than absolute abundance. None of those three releases includes tetM in its stated panel. East Fork and Athens do not provide a compatible bulk-water tetW/tetM target. External validation has not been performed.</p>
+<p class="small">Secondary gene comparisons are exploratory, quantified-only and not validated independently. The six inputs including total <i>E. coli</i> are not the dashboard's six-chemistry LOF inputs. The source study is urban surface water, not a nationwide or rural drinking-water sample. No fitted regression model or local ARG estimates are deployed. Results do not determine infections, exposure, or drinking-water safety. Source: <a href="https://doi.org/10.23719/1524805" target="_blank" rel="noopener">EPA ARG Summarized Data2</a>.</p>
+</details>
+<details id="ai-results-details">
+<summary>View model validation and comparison</summary>
+<p><strong>Six-variable chemistry model</strong> · Trained on NRSA 2013–2014 (1,330 training and 571 calibration records per split). Tested on later survey cycles without retuning.</p>
+<table class="ai-table" id="ai-comparison-table" aria-label="Median larger simulated shift flag rate by chemistry model">
+<caption>Larger simulated changes flagged (median)</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">2018–2019<span class="ai-cohort-count">1,397 sites</span></th><th scope="col">2023–2024<span class="ai-cohort-count">588 sites</span></th></tr></thead>
+<tbody><tr><th scope="row">LOF (20 neighbors)</th><td class="ai-leading">84.7%</td><td class="ai-leading">84.7%</td></tr>
+<tr><th scope="row">Isolation Forest</th><td>45.1%</td><td>49.8%</td></tr>
+<tr><th scope="row">IQR baseline</th><td>24.4%</td><td>26.7%</td></tr></tbody>
+</table>
+<p class="small">LOF larger-shift ranges across splits: 81.1–89.2% (2018–19) and 81.0–88.5% (2023–24). These are observed ranges, not confidence intervals.</p>
+<table class="ai-table" id="ai-scenario-table" aria-label="Retained twenty-neighbor LOF flag rates by test scenario">
+<caption>Retained LOF: all scenarios (median)</caption>
+<thead><tr><th scope="col">Scenario</th><th scope="col">2018–19</th><th scope="col">2023–24</th></tr></thead>
+<tbody><tr><th scope="row">Original data flagged</th><td>11.3%</td><td>12.3%</td></tr>
+<tr><th scope="row">Smaller simulated changes</th><td>51.5%</td><td>52.2%</td></tr>
+<tr><th scope="row">Larger simulated changes</th><td>84.7%</td><td>84.7%</td></tr></tbody>
+</table>
+<p class="small">The smaller and larger changes were simulated by shifting one feature by 1.5 or 3 times the training interquartile range in transformed space. Original records do not have verified anomaly labels, so their flag rates are not false-positive rates.</p>
+<p><strong>Model features:</strong> ammonia as N, nitrate as N, total nitrogen, total phosphorus, chlorophyll-a and laboratory pH. The 2023–24 unit screen removed 541 otherwise eligible records; selection bias is possible.</p>
+<hr class="ai-divider">
+<p><strong>Separate three-variable field model</strong> · Temperature, field pH and dissolved oxygen. Results across 30 training subsamples (270 training and 96 calibration records each).</p>
+<table class="ai-table ai-field-table" id="ai-field-table" aria-label="Three-variable field model mean flag rates">
+<caption>Field LOF flag rates (mean; not pooled with chemistry model)</caption>
+<thead><tr><th scope="col">Test cohort</th><th scope="col">Original</th><th scope="col">Smaller</th><th scope="col">Larger</th></tr></thead>
+<tbody><tr><th scope="row">Proctor Creek<span class="ai-cohort-count">287 records</span></th><td>6.0%</td><td>56.6%</td><td>92.6%</td></tr>
+<tr><th scope="row">NRSA 2018–19<span class="ai-cohort-count">1,748 records</span></th><td>13.1%</td><td>68.3%</td><td>86.5%</td></tr></tbody>
+</table>
+<p class="small">Both experiments used retrospective data and synthetic changes. Sites or observations may recur across survey cycles. No measured AMR outcome was used to train either model. The separate exploratory AMR association test above did not establish prediction accuracy. These results do not establish real-world detection accuracy.</p>
+<p class="small">Research records: AquaGuard Chemistry Stability Review and Model Stability Results. <a href="https://www.epa.gov/national-aquatic-resource-surveys/nrsa" target="_blank" rel="noopener noreferrer">EPA NRSA data portal ↗</a></p>
+</details>
+<p class="scope"><strong>Separate from AMR evidence:</strong> The trained LOF model is not running a ZIP-specific prediction here. No water-safety status, AMR risk score, or diagnosis is inferred from these validation results.</p>
+</details>
+<!-- MODEL_VALIDATION_END -->
+<p class="privacy">Your ZIP is sent only to EPA's public lookup when you search. Your audience choice stays in this page. AquaGuard does not store either. Internet access is required for live EPA resources.</p>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+let generation=0, activeController;
+const field = $('zip');
+const audienceRoles=['resident','farmer','healthcare'];
+/* COMMUNITY_REGISTRY_START */
+const communityRegistry={"54216":{"label":"Kewaunee, WI","region":"kewaunee","geography_source":"https://www.kewauneeco.org/community/page/cities/"},"54201":{"label":"Algoma, WI","region":"kewaunee","geography_source":"https://www.kewauneeco.org/community/page/cities/"},"54205":{"label":"Casco, WI","region":"kewaunee","geography_source":"https://www.kewauneeco.org/community/page/villages/"},"54217":{"label":"Luxemburg, WI","region":"kewaunee","geography_source":"https://www.kewauneeco.org/community/page/villages/"},"45176":{"label":"Williamsburg, OH","region":"eastfork","geography_source":"https://www.clermontcountyohio.gov/planning/township-zoning/","watershed_source":"https://waterdata.usgs.gov/monitoring-location/USGS-03246500"},"45103":{"label":"Batavia, OH","region":"eastfork","geography_source":"https://clermontcountyohio.gov/planning/township-zoning","watershed_source":"https://www.clermontswcd.org/watershed-program/batavia-dam-removal/"}};
+/* COMMUNITY_REGISTRY_END */
+/* AGENT_CORPUS_START */
+const agentCards=[{"region":"kewaunee","topic":"regional","title":"Regional AMR evidence and lab results","keywords":"regional local county data evidence measured marker values lab results abundance detection overview summary amr arg","body":"Kewaunee County surface water, 2016–2017: 93 sampled site-date records, 19 sites. Median marker copies per million 16S rRNA copies among quantified results: qnrA: 151.5 (92/93 quantified, 1 below detection); sul1: 250.0 (83/93 quantified, 10 below detection); intI1: 365.0 (79/93 quantified, 14 below detection); erm(B): 16.7 (78/93 quantified, 15 below detection); tet(W): 6.2 (78/93 quantified, 15 below detection). These are historical county results, not current ZIP or drinking-water measurements.","sources":[{"label":"EPA-listed Kewaunee research dataset","url":"https://doi.org/10.23719/1528692"},{"label":"Published supplementary tables","url":"https://academic.oup.com/femsec/article/94/9/fiy131/5053804#supplementary-data"}]},{"region":"kewaunee","topic":"marker","title":"qnrA laboratory results","keywords":"qnra fluoroquinolone","body":"The median was 151.5 marker copies per million 16S rRNA copies among quantified values. The lab quantified 92/93 sampled records; 1 were below detection and 2 scheduled records were not measured. The middle 50% of quantified results was 62.3–550.2. This is not a safety limit or a current ZIP-specific result.","sources":[{"label":"EPA-listed Kewaunee research dataset","url":"https://doi.org/10.23719/1528692"},{"label":"Published supplementary tables","url":"https://academic.oup.com/femsec/article/94/9/fiy131/5053804#supplementary-data"}]},{"region":"kewaunee","topic":"marker","title":"sul1 laboratory results","keywords":"sul1 sulfonamide","body":"The median was 250.0 marker copies per million 16S rRNA copies among quantified values. The lab quantified 83/93 sampled records; 10 were below detection and 2 scheduled records were not measured. The middle 50% of quantified results was 51.3–1550.0. This is not a safety limit or a current ZIP-specific result.","sources":[{"label":"EPA-listed Kewaunee research dataset","url":"https://doi.org/10.23719/1528692"},{"label":"Published supplementary tables","url":"https://academic.oup.com/femsec/article/94/9/fiy131/5053804#supplementary-data"}]},{"region":"kewaunee","topic":"marker","title":"intI1 laboratory results","keywords":"inti1 integron mobility","body":"The median was 365.0 marker copies per million 16S rRNA copies among quantified values. The lab quantified 79/93 sampled records; 14 were below detection and 2 scheduled records were not measured. The middle 50% of quantified results was 139.0–1009.0. intI1 is a gene-mobility marker, not an ARG. This is not a safety limit or a current ZIP-specific result.","sources":[{"label":"EPA-listed Kewaunee research dataset","url":"https://doi.org/10.23719/1528692"},{"label":"Published supplementary tables","url":"https://academic.oup.com/femsec/article/94/9/fiy131/5053804#supplementary-data"}]},{"region":"kewaunee","topic":"marker","title":"erm(B) laboratory results","keywords":"ermb erm b macrolide","body":"The median was 16.7 marker copies per million 16S rRNA copies among quantified values. The lab quantified 78/93 sampled records; 15 were below detection and 2 scheduled records were not measured. The middle 50% of quantified results was 7.3–49.1. This is not a safety limit or a current ZIP-specific result.","sources":[{"label":"EPA-listed Kewaunee research dataset","url":"https://doi.org/10.23719/1528692"},{"label":"Published supplementary tables","url":"https://academic.oup.com/femsec/article/94/9/fiy131/5053804#supplementary-data"}]},{"region":"kewaunee","topic":"marker","title":"tet(W) laboratory results","keywords":"tetw tet w tetracycline","body":"The median was 6.2 marker copies per million 16S rRNA copies among quantified values. The lab quantified 78/93 sampled records; 15 were below detection and 2 scheduled records were not measured. The middle 50% of quantified results was 2.4–18.7. This is not a safety limit or a current ZIP-specific result.","sources":[{"label":"EPA-listed Kewaunee research dataset","url":"https://doi.org/10.23719/1528692"},{"label":"Published supplementary tables","url":"https://academic.oup.com/femsec/article/94/9/fiy131/5053804#supplementary-data"}]},{"region":"kewaunee","topic":"lof","title":"Historical regional median LOF score","keywords":"lof local outlier factor median anomaly machine learning model score threshold environmental unusual","body":"Median LOF score: 1.205 (dimensionless); threshold 1.258; 6/13 historical watershed records flagged. The model used temperature, pH and dissolved oxygen from 2000 Wisconsin DNR observations. These are separate from the 2016–2017 county laboratory results; no paired or ZIP-specific prediction and no AMR detection.","sources":[{"label":"Wisconsin DNR historical field data","url":"https://apps.dnr.wi.gov/water/wsSWIMSDocument.ashx?documentSeqNo=14419514#page=13"}]},{"region":"eastfork","topic":"regional","title":"Regional AMR culture evidence","keywords":"regional local watershed data evidence measured marker values lab results culture detection overview summary amr arg","body":"East Fork Little Miami River watershed, Ohio, 2022–2023: 510 retained nonduplicate, non-effluent records at 35 location labels on 49 dates. ESBL E. coli: 185/502 numeric results nonzero; VRE: 47/181 nonzero. Both medians were 0 CFU/100 mL including reported zeros. Missing results are not zero. These are watershed-wide culture results, not ARG quantities or ZIP-specific measurements.","sources":[{"label":"EPA East Fork study workbook","url":"https://doi.org/10.23719/d-1g1w"}]},{"region":"eastfork","topic":"marker","title":"ESBL E. coli laboratory results","keywords":"esbl e coli bacteria","body":"Historical watershed culture: 185/502 numeric records nonzero; 317 recorded zero; 8 missing. Median 0 CFU/100 mL including zeros. Recorded zero does not prove absence. These are culture phenotypes, not ARG abundance or ZIP-specific drinking-water measurements.","sources":[{"label":"EPA East Fork study workbook","url":"https://doi.org/10.23719/d-1g1w"}]},{"region":"eastfork","topic":"marker","title":"Vancomycin-resistant Enterococcus laboratory results","keywords":"vre vancomycin resistant enterococcus bacteria","body":"Historical watershed culture: 47/181 numeric records nonzero; 134 recorded zero; 329 missing. Median 0 CFU/100 mL including zeros. Recorded zero does not prove absence. These are culture phenotypes, not ARG abundance or ZIP-specific drinking-water measurements.","sources":[{"label":"EPA East Fork study workbook","url":"https://doi.org/10.23719/d-1g1w"}]},{"region":"eastfork","topic":"lof","title":"Regional LOF score unavailable","keywords":"lof local outlier factor median anomaly machine learning model score threshold environmental unusual","body":"No verified regional LOF median is available for this Ohio community. We can’t use Wisconsin’s score in Ohio. The Ohio culture results come from the lab, not LOF.","sources":[{"label":"EPA East Fork study workbook","url":"https://doi.org/10.23719/d-1g1w"}]},{"region":"general","topic":"safety","title":"Can these results tell me whether my water is safe?","keywords":"safe unsafe safety drink drinking tap well contaminated contamination boil risk limit threshold recommended","body":"Historical regional AMR evidence and environmental LOF scores cannot establish current household water safety. EPA drinking-water standards do not list a maximum contaminant level for the displayed individual ARG markers. Follow current official advisories and contact your water utility or local health department; ask about appropriate testing for your supply.","sources":[{"label":"EPA drinking-water standards","url":"https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations"},{"label":"CDC private well testing","url":"https://www.cdc.gov/drinking-water/safety/guidelines-for-testing-well-water.html"}]},{"region":"general","topic":"resident","title":"Rural residents: practical actions","keywords":"rural resident household family private well test testing water advice recommendations action","body":"Ask about annual private well testing through a state-certified laboratory and follow current official water advisories. If contamination is suspected, seek local health department guidance and use a known safe supply. The dashboard cannot diagnose current contamination.","sources":[{"label":"CDC private well testing","url":"https://www.cdc.gov/drinking-water/safety/guidelines-for-testing-well-water.html"}]},{"region":"general","topic":"farmer","title":"Farmers: practical actions","keywords":"farmer farm livestock agriculture manure runoff veterinarian antibiotics recommendation recommendations action","body":"Work with a veterinarian on responsible antibiotic use and disease prevention; review manure storage, nutrient management and runoff control with a conservation specialist. Regional study data do not identify any individual farm as a contamination source.","sources":[{"label":"CDC animal AMR prevention","url":"https://www.cdc.gov/antimicrobial-resistance/prevention/animals.html"},{"label":"EPA agricultural runoff","url":"https://www.epa.gov/nps/nonpoint-source-agriculture"}]},{"region":"general","topic":"healthcare","title":"Healthcare professionals: practical actions","keywords":"healthcare health care professional clinician physician doctor nurse hospital clinical recommendations action","body":"Use appropriate clinical testing, antibiotic stewardship and infection-prevention practices. Environmental AMR data may support community awareness, but cannot diagnose a patient or guide treatment by itself.","sources":[{"label":"CDC antibiotic use","url":"https://www.cdc.gov/antibiotic-use/about/index.html"},{"label":"EPA national AMR research","url":"https://www.epa.gov/sciencematters/geospatial-patterns-antimicrobial-resistance-genes-epa-national-rivers-and-streams"}]},{"region":"general","topic":"definition","title":"AMR and ARG abundance","keywords":"amr arg antimicrobial antibiotic resistance gene genes abundance definition meaning what is","body":"AMR means microorganisms can resist medicines used against them. An ARG is a gene associated with antibiotic resistance. Relative ARG abundance describes the amount of a marker compared with a reference, such as bacterial 16S rRNA gene copies. It does not tell us how many people are infected or whether today’s drinking water is contaminated.","sources":[{"label":"EPA national AMR research","url":"https://www.epa.gov/sciencematters/geospatial-patterns-antimicrobial-resistance-genes-epa-national-rivers-and-streams"}]},{"region":"general","topic":"model","title":"How AquaGuard uses machine learning","keywords":"lof local outlier factor anomaly machine learning ai prediction model score accuracy flag detection","body":"Local Outlier Factor compares a water-chemistry observation with similar training observations to identify unusual patterns. A larger positive anomaly score indicates a more unusual pattern relative to the model reference. It does not directly detect AMR or predict individual gene abundance. Our search assistant uses TF-IDF to match questions to saved research and source links. It does not generate new scientific findings.","sources":[{"label":"EPA national AMR research","url":"https://www.epa.gov/sciencematters/geospatial-patterns-antimicrobial-resistance-genes-epa-national-rivers-and-streams"}]},{"region":"general","topic":"median","title":"What a median and lab result mean","keywords":"median middle lab value count range quantified detection percentile zero missing measured lab result","body":"A median is the middle value after observations are ordered. Wisconsin marker medians summarize quantified values only; Ohio culture medians include reported numeric zeros. An environmental LOF median summarizes anomaly scores, not gene copies or bacterial culture counts. These measures use different units and are not comparable.","sources":[{"label":"Published supplementary tables","url":"https://academic.oup.com/femsec/article/94/9/fiy131/5053804#supplementary-data"},{"label":"EPA East Fork study workbook","url":"https://doi.org/10.23719/d-1g1w"}]}];
+/* AGENT_CORPUS_END */
+function showAudience(role){
+ if(!audienceRoles.includes(role))return false;
+ for(const key of audienceRoles){
+  $('role-'+key).setAttribute('aria-pressed',String(key===role));
+  $('guidance-'+key).hidden=key!==role;
+ }
+ return true;
+}
+for(const role of audienceRoles)$('role-'+role).addEventListener('click',()=>showAudience(role));
+showAudience('resident');
+for(const zip of Object.keys(communityRegistry))$('example-'+(zip==='54216'?'zip':zip)).addEventListener('click',()=>{field.value=zip;$('zip-form').requestSubmit();});
+function normalizeZIP(value){const z=String(value).trim();return /^\d{5}$/.test(z)?z:null}
+function pick(obj,keys){if(!obj || typeof obj!=='object')return undefined;const normalized=Object.fromEntries(Object.entries(obj).map(([k,v])=>[k.replace(/[^a-z0-9]/gi,'').toLowerCase(),v]));for(const key of keys){if(Object.hasOwn(normalized,key))return normalized[key]}}
+function parseSystems(data,zip){
+ const root=data?.Results??data?.results??data;
+ if(!root||typeof root!=='object'||pick(root,['error','errormessage']))return {status:'unavailable',names:[]};
+ const raw=pick(root,['systems','watersystems','publicwatersystems','pws','facilities']);
+ if(!Array.isArray(raw))return {status:'unavailable',names:[]};
+ if(!raw.length)return {status:'empty',names:[]};
+ const names=[];
+ for(const row of raw){
+  const n=pick(row,['pwsname','watersystemname','systemname','facilityname']);
+  const served=pick(row,['zipcodesserved','zipcodes','zipcodeserved']);
+  // Only display rows that explicitly match the submitted ZIP in the response.
+  if(typeof n==='string'&&n.trim()&&served!=null&&String(served).split(/[^0-9]+/).includes(zip))names.push(n.trim());
+ }
+ return names.length?{status:'ok',names:[...new Set(names)].sort()}:{status:'unavailable',names:[]};
+}
+/* AGENT_ROUTER_START */
+/* Offline evidence retrieval. No remote model, no generated medical or laboratory claims. */
+function agentTokens(input){
+ const stop=new Set('a an the of in to for from and or is are was were it this that my me our about how what which where can could do does did i you please show tell give have has with on at your'.split(' '));
+ return String(input).toLowerCase().replace(/tet\s*\(w\)/g,'tetw').replace(/erm\s*\(b\)/g,'ermb').replace(/tet\s*\(m\)/g,'tetm').match(/[a-z0-9]+/g)?.filter(t=>!stop.has(t))||[];
+}
+function cosineTFIDF(query,cards){
+ const docs=cards.map(c=>agentTokens(c.title+' '+c.keywords+' '+c.keywords+' '+c.body));
+ const df=new Map();for(const doc of docs)for(const term of new Set(doc))df.set(term,(df.get(term)||0)+1);
+ function vector(tokens){const v=new Map();for(const t of tokens)v.set(t,(v.get(t)||0)+1);for(const [t,n] of v)v.set(t,(1+Math.log(n))*(1+Math.log((docs.length+1)/((df.get(t)||0)+1))));return v}
+ const q=vector(agentTokens(query));const norm=v=>Math.sqrt([...v.values()].reduce((s,n)=>s+n*n,0));
+ const qn=norm(q);
+ return cards.map((card,i)=>{const d=vector(docs[i]);let dot=0;for(const [t,n] of q)dot+=n*(d.get(t)||0);return {card,score:qn&&norm(d)?dot/(qn*norm(d)):0}}).sort((a,b)=>b.score-a.score);
+}
+function searchEvidence(query,zip,registry,cards){
+ const q=String(query).trim().slice(0,400), region=registry[zip]?.region, tokens=agentTokens(q);
+ const has=(...terms)=>terms.some(t=>tokens.includes(t));
+ const definition=/\b(what (?:is|are)|define|meaning|explain|how does)\b/i.test(q);
+ const result=(title,body,sources=[])=>({title,body,sources});
+ if(!q)return result('Ask AquaGuard','Enter a question about AMR, measured markers, LOF scores or a community recommendation.');
+ const mentioned=q.match(/\b\d{5}\b/g)||[];
+ if(mentioned.some(z=>z!==zip))return result('Choose the ZIP first','Use the ZIP search to select the community you are asking about. Then ask your question again.');
+ if(has('safe','unsafe','drink','drinking','tap','boil','contaminated','contamination','potable','diagnose','treatment','prescribe','limit','limits'))return cards.find(c=>c.topic==='safety');
+ if(has('tetm','bla','meca','ndm','kpc','vanA'.toLowerCase()))return result('Marker not verified in this view','This marker is not included in the verified regional laboratory summary. Do not infer its presence or absence from other markers or LOF scores.');
+ const wiMarker=has('qnra','sul1','inti1','ermb','erm','tetw'),ohMarker=has('esbl','vre','enterococcus');
+ if((wiMarker&&region!=='kewaunee')||(ohMarker&&region!=='eastfork'))return result('We don’t have that marker result for this community','Try another study region. We won’t substitute another region’s measurements for yours.');
+ const audience=has('farmer','farmers','farm','livestock','manure','runoff')?'farmer':has('healthcare','clinician','doctor','physician','nurse','hospital')?'healthcare':has('resident','residents','household','family','well','wells')?'resident':null;
+ if(audience)return cards.find(c=>c.topic===audience);
+ let pool=cards.filter(c=>c.region==='general'||c.region===region);
+ if(wiMarker||ohMarker)pool=pool.filter(c=>c.topic==='marker');
+ else if(has('lof','outlier','anomaly','anomalies','score','scores')&&(!definition||has('median','regional','threshold','value','values'))) {
+   if(!region)return result('No verified regional LOF score','Select a supported ZIP to see whether a historical regional model result is available. LOF measures environmental anomalies, not AMR.');
+   pool=pool.filter(c=>c.region===region&&c.topic==='lof');
+ }else if(has('regional','local','nearby','zip','county','watershed','lab','results','measured','markers','values','data','evidence')&&!has('definition','meaning')){
+   if(!region)return result('No verified regional AMR evidence',zip?'No archived AMR laboratory measurements are matched to this ZIP. This does not mean AMR is absent.':'Select a supported ZIP to retrieve the regional study and laboratory results.');
+   pool=pool.filter(c=>c.region===region&&c.topic==='regional');
+ }else if(has('median'))pool=pool.filter(c=>c.topic==='median');
+ else if(definition&&has('lof','outlier','anomaly','anomalies'))pool=pool.filter(c=>c.topic==='model');
+ else if(definition&&has('amr','arg','abundance','resistance'))pool=pool.filter(c=>c.topic==='definition');
+ const hit=cosineTFIDF(q,pool)[0];
+ if(!hit||hit.score<0.14)return result('I couldn’t find that in our sources','Try a measured marker name, “regional AMR evidence,” “median LOF score,” or a question about recommendations for residents, farmers or healthcare professionals.');
+ return hit.card;
+}
+let agentZIP=null;
+function setAgentContext(zip,community){
+ agentZIP=zip;
+ $('agent-context').textContent=community?'Showing study evidence for ZIP '+zip+' · '+community.label+' (historical region)':zip?'ZIP '+zip+' · no verified regional study':'Choose a ZIP for regional answers';
+ $('agent-answer').hidden=true;
+ $('agent-answer-title').textContent='';
+ $('agent-answer-text').textContent='';
+ $('agent-answer-sources').replaceChildren();
+}
+function showAgentAnswer(){
+ const answer=searchEvidence($('agent-query').value,agentZIP,communityRegistry,agentCards);
+ $('agent-answer-title').textContent=answer.title;
+ $('agent-answer-text').textContent=answer.body;
+ const list=$('agent-answer-sources');list.replaceChildren();
+ for(const src of answer.sources||[]){
+   const li=document.createElement('li'),link=document.createElement('a');
+   link.textContent=src.label;link.setAttribute('href',src.url);link.setAttribute('target','_blank');link.setAttribute('rel','noopener noreferrer');li.appendChild(link);list.appendChild(li);
+ }
+ list.hidden=!answer.sources?.length;$('agent-answer').hidden=false;
+}
+$('agent-form').addEventListener('submit',event=>{event.preventDefault();showAgentAnswer();});
+for(const [id,query] of [['agent-example-amr','Regional AMR evidence and lab results'],['agent-example-lof','Median LOF score'],['agent-example-action','Recommendations for rural residents']])$(id).addEventListener('click',()=>{$('agent-query').value=query;showAgentAnswer();});
+/* AGENT_ROUTER_END */
+// Curated community associations to broad study regions, never ZIP-level laboratory records.
+function showAMREvidence(zip){
+ const community=Object.hasOwn(communityRegistry,zip)?communityRegistry[zip]:null;
+ const hasCountyEvidence=community?.region==='kewaunee';
+ const hasEastFork=community?.region==='eastfork';
+ $('guidance-evidence-context').textContent=hasCountyEvidence?'Historical county AMR evidence helps us understand the issue, but it cannot tell us whether water is contaminated today. Here are some steps you can take.':hasEastFork?'The watershed study found resistant bacteria in some samples. It cannot tell us what is in your water today. Here are some practical steps.':'We don’t have AMR measurements for this ZIP yet, but the following advice and official resources may still be useful.';
+ for(const role of audienceRoles){
+  $('local-'+role+'-resource').hidden=!hasCountyEvidence;
+  $('ohio-'+role+'-resource').hidden=!hasEastFork;
+ }
+ $('county-evidence').hidden=!hasCountyEvidence;
+ $('eastfork-evidence').hidden=!hasEastFork;
+ $('no-county-evidence').hidden=Boolean(community);
+ $('lof-reference-wi').hidden=!hasCountyEvidence;
+ $('lof-reference-oh').hidden=!hasEastFork;
+ $('lof-reference-unknown').hidden=Boolean(community);
+ setAgentContext(zip,community);
+ if(hasCountyEvidence)$('kewaunee-geography').setAttribute('href',community.geography_source);
+ if(hasEastFork)$('eastfork-geography').setAttribute('href',community.watershed_source);
+ return community;
+}
+// Local coverage is supported only for our audited demonstration community;
+ // it remains distinct from AMR presence and national model validation.
+function showLocalCoverage(zip){
+ const covered=zip==='54216';
+ $('kewaunee-local-coverage').hidden=!covered;
+ $('general-local-coverage').hidden=covered;
+}
+function clearSystems(){
+ $('systems').replaceChildren();$('systems').hidden=true;$('system-note').hidden=true;
+}
+function displayLookup(result){
+ clearSystems();const label=$('lookup-status');
+ if(result.status==='ok'){
+  label.textContent='Public water systems with ZIP match in the EPA response:';
+  for(const name of result.names.slice(0,10)){const li=document.createElement('li');li.textContent=name;$('systems').appendChild(li)}
+  $('systems').hidden=false;$('system-note').hidden=false;
+ } else if(result.status==='empty')label.textContent='No systems were returned by this lookup. This does not mean there are no public water systems here. Use the official EPA search below.';
+ else label.textContent='Live EPA results could not be verified here. Open the official EPA search below for local water information.';
+}
+async function lookup(zip,signal,fetcher=fetch){
+ try{
+  const url=new URL('https://echodata.epa.gov/echo/sdw_rest_services.get_systems');
+  url.search=new URLSearchParams({output:'JSON',p_zip:zip,responseset:'10'});
+  const response=await fetcher(url,{signal,credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!response.ok)throw new Error('EPA request failed');
+  return parseSystems(await response.json(),zip);
+ }catch(_){return {status:'unavailable',names:[]}}
+}
+$('zip-form').addEventListener('submit',async event=>{
+ event.preventDefault();const run=++generation;
+ if(activeController)activeController.abort();
+ const zip=normalizeZIP(field.value);clearSystems();
+ if(!zip){showAMREvidence(null);showLocalCoverage(null);$('results').hidden=true;$('error').textContent='Enter a valid five-digit U.S. ZIP code.';$('error').hidden=false;field.setAttribute('aria-invalid','true');field.focus();return}
+ $('error').hidden=true;field.removeAttribute('aria-invalid');
+ const community=showAMREvidence(zip);
+ showLocalCoverage(zip);
+ $('result-heading').textContent='Information for ZIP '+zip+(community?' · '+community.label:'');
+ $('epa-zip').textContent=zip;$('results').hidden=false;
+ $('lookup-status').textContent='Checking EPA public water-system information…';
+ activeController=new AbortController();const controller=activeController;
+ const timeout=setTimeout(()=>controller.abort(),7000);
+ const result=await lookup(zip,controller.signal);clearTimeout(timeout);
+ if(run===generation)displayLookup(result);
+});
+</script>
+</body>
+</html>
